@@ -135,7 +135,7 @@
 
   <script>
     const LIFF_ID = "2009561347-VUhbtrEC";
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwKN7tVF5tnRIIHDGyQ3KElB_BNstGbrWOikDG69EVB-pflciYpVCyVjLStZxpUMQvs/exec";
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwLyJVQYncc-654Gtp8KaxNAFUMj0XMwPxgR5EudwQ/dev";
 
     // 💡 終極安全解碼：Base64 字串還原為 JSON
     function decodeBase64Safe(base64Str) {
@@ -146,39 +146,52 @@
       }
     }
 
-    const RAW_PROFILE_DATA = "eyLmnIPlk6FJRCI6ImI3NzcxNWI4LWI4NDktNDhjNi04YmJiLTMyNGExNWVhNGQ2YyIsIuWkp+mgreiyvOWclueJh1VSTCI6Imh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MV8taWo2MG1vTkVRYktkVHBraFUzRGFLS1JFYkdMUE02JnN6PXcxMDAwIiwi6aGv56S65ZCN56ixIjoi5YqJ5p+a5a64bWF5Iiwi5YCL5Lq657Ch5LuL5paH5a2XIjoi5aaN5LmL6aao55Sf5oqA5L+d6aSK5ZOBIOe2k+mKt+WVhiIsIuiDjOaZr+S4u+mhjOmhj+iJsiI6IiNkZGRkZGQiLCLog4zmma/lnJbniYdVUkwiOiJodHRwczovL2RyaXZlLmdvb2dsZS5jb20vdGh1bWJuYWlsP2lkPTFvY1J2RUFvbWFpWnltQXdGZ2xoZlNiSC1RLTFBRzg0byZzej13MTAwMCIsIuWFqOWfn+aWh+Wtl+mhj+iJsiI6IiMxYTFhMWEiLCLnpL7nvqRJY29u6aGP6ImyIjoiIzAzNjlhMSIsIkZC6YCj57WQIjoiaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3NoYXJlLzFEZmV6YzNXeUcvP21pYmV4dGlkPXd3WElmciIsIklH6YCj57WQIjoiaHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9pYW13b25kZXJmdWwxNDMxP2lnc2k9TTNwaGQzVjBjbVpwTW1ZMiZ1dG1fc291cmNlPXFyIiwiTElORemAo+e1kCI6IiIsIlRpa1Rva+mAo+e1kCI6IiIsIue9rumgguaSreaUvueahOW9semfs+mAo+e1kCI6IiIsIuWtl+mrlOmiqOagvCI6IntcInRlbXBsYXRlVHlwZVwiOlwiY2xhc3NpY1wiLFwic3VidGl0bGVcIjpcIlwiLFwic2VydmljZVRhZ3NcIjpcIlwiLFwiY29udGFjdFBob25lXCI6XCJcIixcImNvbnRhY3RFbWFpbFwiOlwiXCIsXCJjb250YWN0TGluZVwiOlwiXCIsXCJhYm91dFVzXCI6XCJcIixcInNlcnZpY2VzTGlzdFwiOlwiXCIsXCJjb21wYW55TmFtZVwiOlwiXCIsXCJjb21wYW55QWRkcmVzc1wiOlwiXCIsXCJjb21wYW55UGhvbmVcIjpcIlwifSIsIuacgOW+jOabtOaWsOaZgumWkyI6IjIwMjYtMTItMDJUMDk6MzM6MzcuMzUwWiIsIuWAi+S6uumggeWAi+aAp+WMlue2suWdgCI6IiIsIlRocmVhZHPpgKPntZAiOiIiLCJXaGF0c0FwcOmAo+e1kCI6IiIsIkxpbmtlZElu6YCj57WQIjoiIiwiUG9kY2FzdOmAo+e1kCI6IiIsIldlQ2hhdOmAo+e1kCI6IiIsIllvdVR1YmXpoLvpgZPpgKPntZDvvIjntabnpL7nvqQgSWNvbiDlsIjnlKjvvIzku6XlhY3ot5/ljp/mnKznmoTlvbHpn7PltYzlhaXooZ3nqoHvvIkiOiIiLCLkuLvmqJnpoYzlrZfpq5QiOiLpoJDoqK3lrZfpq5QiLCLmlZjov7DmloflrZfpq5QiOiLpoJDoqK3lrZfpq5QiLCJZb3VUdWJl5b2x6Z+z6YCj57WQIjoiIiwieXRVcmwiOiIiLCLmpbXnsKHniYjoqK3lrpoiOiJ7XCJ0ZW1wbGF0ZVR5cGVcIjpcImNsYXNzaWNcIixcInN1YnRpdGxlXCI6XCJcIixcInNlcnZpY2VUYWdzXCI6XCJcIixcImNvbnRhY3RQaG9uZVwiOlwiXCIsXCJjb250YWN0RW1haWxcIjpcIlwiLFwiY29udGFjdExpbmVcIjpcIlwiLFwiYWJvdXRVc1wiOlwiXCIsXCJzZXJ2aWNlc0xpc3RcIjpcIlwiLFwiY29tcGFueU5hbWVcIjpcIlwiLFwiY29tcGFueUFkZHJlc3NcIjpcIlwiLFwiY29tcGFueVBob25lXCI6XCJcIn0ifQ==";
+    const RAW_PROFILE_DATA = "eyLmnIPlk6FJRCI6ImI3NzcxNWI4LWI4NDktNDhjNi04YmJiLTMyNGExNWVhNGQ2YyIsIuWkp+mgreiyvOWclueJh1VSTCI6Imh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MV8taWo2MG1vTkVRYktkVHBraFUzRGFLS1JFYkdMUE02JnN6PXcxMDAwIiwi6aGv56S65ZCN56ixIjoi5YqJ5p+a5a64bWF5Iiwi5YCL5Lq657Ch5LuL5paH5a2XIjoi5aaN5LmL6aao55Sf5oqA5L+d6aSK5ZOBIOe2k+mKt+WVhiIsIuiDjOaZr+S4u+mhjOmhj+iJsiI6IiNkZGRkZGQiLCLog4zmma/lnJbniYdVUkwiOiJodHRwczovL2RyaXZlLmdvb2dsZS5jb20vdGh1bWJuYWlsP2lkPTFvY1J2RUFvbWFpWnltQXdGZ2xoZlNiSC1RLTFBRzg0byZzej13MTAwMCIsIuWFqOWfn+aWh+Wtl+mhj+iJsiI6IiMxYTFhMWEiLCLnpL7nvqRJY29u6aGP6ImyIjoiIzAzNjlhMSIsIkZC6YCj57WQIjoiaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3NoYXJlLzFEZmV6YzNXeUcvP21pYmV4dGlkPXd3WElmciIsIklH6YCj57WQIjoiaHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9pYW13b25kZXJmdWwxNDMxP2lnc2k9TTNwaGQzVjBjbVpwTW1ZMiZ1dG1fc291cmNlPXFyIiwiTElORemAo+e1kCI6IiIsIlRpa1Rva+mAo+e1kCI6IiIsIue9rumgguaSreaUvueahOW9semfs+mAo+e1kCI6IiIsIuWtl+mrlOmiqOagvCI6IntcInRlbXBsYXRlVHlwZVwiOlwiY2xhc3NpY1wiLFwic3VidGl0bGVcIjpcIlwiLFwic2VydmljZVRhZ3NcIjpcIlwiLFwiY29udGFjdFBob25lXCI6XCJcIixcImNvbnRhY3RFbWFpbFwiOlwiXCIsXCJjb250YWN0TGluZVwiOlwiXCIsXCJhYm91dFVzXCI6XCJcIixcInNlcnZpY2VzTGlzdFwiOlwiXCIsXCJjb21wYW55TmFtZVwiOlwiXCIsXCJjb21wYW55QWRkcmVzc1wiOlwiXCIsXCJjb21wYW55UGhvbmVcIjpcIlwifSIsIuacgOW+jOabtOaWsOaZgumWkyI6IjIwMjYtMTItMDJUMDk6MzM6MzcuMzUwWiIsIuWAi+S6uumggeWAi+aAp+WMlue2suWdgCI6IiIsIlRocmVhZHPpgKPntZAiOiIiLCJXaGF0c0FwcOmAo+e1kCI6IiIsIkxpbmtlZElu6YCj57WQIjoiIiwiUG9kY2FzdOmAo+e1kCI6IiIsIldlQ2hhdOmAo+e1kCI6IiIsIllvdVR1YmXpoLvpgZPpgKPntZDvvIjntabnpL7nvqQgSWNvbiDlsIjnlKjvvIzku6XlhY3ot5/ljp/mnKznmoTlvbHpn7PltYzlhaXooZ3nqoHvvIkiOiIiLCLkuLvmqJnpoYzlrZfpq5QiOiLpoJDoqK3lrZfpq5QiLCLmlZjov7DmloflrZfpq5QiOiLpoJDoqK3lrZfpq5QiLCJZb3VUdWJl5b2x6Z+z6YCj57WQIjoiIiwieXRVcmwiOiIiLCLmpbXnsKHniYjoqK3lrpoiOiJ7XCJ0ZW1wbGF0ZVR5cGVcIjpcImNsYXNzaWNcIixcInN1YnRpdGxlXCI6XCJcIixcInNlcnZpY2VUYWdzXCI6XCJcIixcImNvbnRhY3RQaG9uZVwiOlwiXCIsXCJjb250YWN0RW1haWxcIjpcIlwiLFwiY29udGFjdExpbmVcIjpcIlwiLFwiYWJvdXRVc1wiOlwiXCIsXCJzZXJ2aWNlc0xpc3RcIjpcIlwiLFwiY29tcGFueU5hbWVcIjpcIlwiLFwiY29tcGFueUFkZHJlc3NcIjpcIlwiLFwiY29tcGFueVBob25lXCI6XCJcIn0iLCJtZW1iZXJJZCI6ImI3NzcxNWI4LWI4NDktNDhjNi04YmJiLTMyNGExNWVhNGQ2YyJ9";
     const RAW_BUTTONS_DATA = "W3si5oyJ6YiVSUQiOiJidG5fbXV3N2xqdm5fNHZ4MDNqeGQiLCLmnIPlk6FJRCI6ImI3NzcxNWI4LWI4NDktNDhjNi04YmJiLTMyNGExNWVhNGQ2YyIsIumhr+ekuuWNgOWhiiI6IlByb2ZpbGXpoIEiLCLmjpLluo/mlbjlrZciOjEsIuaMiemIleaWh+WtlyI6IuWKoOaIkUxJTkXlpb3lj4siLCLot7PovYnpgKPntZAiOiJodHRwczovL2xpbmUubWUvdGkvcC9INVVqLVpyd05FIiwi5oyJ6YiV6IOM5pmv6aGP6ImyIjoiIzAzNjlhMSIsIuaMiemIleaWh+Wtl+mhj+iJsiI6IiNmZmZmZmYiLCJJY29u5ZyW54mHVVJMIjoiIiwi6bue5pOK57i95qyh5pW4IjowLCLlu7rnq4vmmYLplpMiOiIyMDI2LTEyLTAyVDA5OjMzOjM3LjkxNFoiLCLmjInpiJXpoZ7lnosiOiJidXR0b24iLCLlnJbniYfmuIXllq4iOiIiLCLlnJbniYfoqbPntLDoqK3lrpoiOiJbXSIsIuaMiemIleWtl+mrlCI6IumgkOioreWtl+mrlCIsImZhbGxiYWNrX2lkIjoiYnRuX211dzdsanZuXzR2eDAzanhkIn0seyLmjInpiJVJRCI6ImJ0bl9teDV4Z21hbV9zc2puOWI1MSIsIuacg+WToUlEIjoiYjc3NzE1YjgtYjg0OS00OGM2LThiYmItMzI0YTE1ZWE0ZDZjIiwi6aGv56S65Y2A5aGKIjoiUHJvZmlsZemggSIsIuaOkuW6j+aVuOWtlyI6Miwi5oyJ6YiV5paH5a2XIjoi5Yqg5oiRRkLlpb3lj4siLCLot7PovYnpgKPntZAiOiJodHRwczovL3d3dy5mYWNlYm9vay5jb20vc2hhcmUvMURmZXpjM1d5Ry8/bWliZXh0aWQ9d3dYSWZyIiwi5oyJ6YiV6IOM5pmv6aGP6ImyIjoiIzAzNjlhMSIsIuaMiemIleaWh+Wtl+mhj+iJsiI6IiNmZmZmZmYiLCJJY29u5ZyW54mHVVJMIjoiIiwi6bue5pOK57i95qyh5pW4IjowLCLlu7rnq4vmmYLplpMiOiIyMDI2LTEyLTAyVDA5OjMzOjM3LjkxOVoiLCLmjInpiJXpoZ7lnosiOiJidXR0b24iLCLlnJbniYfmuIXllq4iOiIiLCLlnJbniYfoqbPntLDoqK3lrpoiOiJbXSIsIuaMiemIleWtl+mrlCI6IumgkOioreWtl+mrlCIsImZhbGxiYWNrX2lkIjoiYnRuX214NXhnbWFtX3Nzam45YjUxIn0seyLmjInpiJVJRCI6ImJ0bl9tdXc3bTQwOV80d2VpOWEzZSIsIuacg+WToUlEIjoiYjc3NzE1YjgtYjg0OS00OGM2LThiYmItMzI0YTE1ZWE0ZDZjIiwi6aGv56S65Y2A5aGKIjoiUHJvZmlsZemggSIsIuaOkuW6j+aVuOWtlyI6Mywi5oyJ6YiV5paH5a2XIjoi6IiH5oiR6Zu76Kmx6IGv57mrIiwi6Lez6L2J6YCj57WQIjoidGVsOjA5ODM0MzU5OTQiLCLmjInpiJXog4zmma/poY/oibIiOiIjMDM2OWExIiwi5oyJ6YiV5paH5a2X6aGP6ImyIjoiI2ZmZmZmZiIsIkljb27lnJbniYdVUkwiOiIiLCLpu57mk4rnuL3mrKHmlbgiOjAsIuW7uueri+aZgumWkyI6IjIwMjYtMTItMDJUMDk6MzM6MzcuOTI5WiIsIuaMiemIlemhnuWeiyI6ImJ1dHRvbiIsIuWclueJh+a4heWWriI6IiIsIuWclueJh+ips+e0sOioreWumiI6IltdIiwi5oyJ6YiV5a2X6auUIjoi6aCQ6Kit5a2X6auUIiwiZmFsbGJhY2tfaWQiOiJidG5fbXV3N200MDlfNHdlaTlhM2UifSx7IuaMiemIlUlEIjoiYnRuX214NXhjbjhiXzQ5Z283cTMwIiwi5pyD5ZOhSUQiOiJiNzc3MTViOC1iODQ5LTQ4YzYtOGJiYi0zMjRhMTVlYTRkNmMiLCLpoa/npLrljYDloYoiOiJQcm9maWxl6aCBIiwi5o6S5bqP5pW45a2XIjo0LCLmjInpiJXmloflrZciOiIiLCLot7PovYnpgKPntZAiOiIjIiwi5oyJ6YiV6IOM5pmv6aGP6ImyIjoiI2Q0YWYzNyIsIuaMiemIleaWh+Wtl+mhj+iJsiI6IiMwMDAwMDAiLCJJY29u5ZyW54mHVVJMIjoiIiwi6bue5pOK57i95qyh5pW4IjowLCLlu7rnq4vmmYLplpMiOiIyMDI2LTEyLTAyVDA5OjMzOjM3LjkzM1oiLCLmjInpiJXpoZ7lnosiOiJpbWFnZSIsIuWclueJh+a4heWWriI6Imh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MWk3ZGhxdmVxMEVoRlJOMHM4Q2U5LUR5ampoMDAwUHhSJnN6PXcxMDAwLGh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MXd0Q3VaNVBidDZlZFVsbG9BMlVhSWdvYVl4a0hHNGVpJnN6PXcxMDAwLGh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MUFRdnp3MFVsQV9ENlBkOU9HenZUYTdiX0NianRnQjNIJnN6PXcxMDAwLGh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MWk3ZGhxdmVxMEVoRlJOMHM4Q2U5LUR5ampoMDAwUHhSJnN6PXcxMDAwLGh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MTJUWU9XSmFYMVkyYTA1UG5kYkhMbDROYlBoOWdyRmVqJnN6PXcxMDAwIiwi5ZyW54mH6Kmz57Sw6Kit5a6aIjoiW3tcInVybFwiOlwiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xaTdkaHF2ZXEwRWhGUk4wczhDZTktRHlqamgwMDBQeFImc3o9dzEwMDBcIixcImxpbmtUeXBlXCI6XCJ1cmxcIixcImxpbmtWYWx1ZVwiOlwiXCJ9LHtcInVybFwiOlwiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xd3RDdVo1UGJ0NmVkVWxsb0EyVWFJZ29hWXhrSEc0ZWkmc3o9dzEwMDBcIixcImxpbmtUeXBlXCI6XCJ1cmxcIixcImxpbmtWYWx1ZVwiOlwiXCJ9LHtcInVybFwiOlwiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xQVF2encwVWxBX0Q2UGQ5T0d6dlRhN2JfQ2JqdGdCM0gmc3o9dzEwMDBcIixcImxpbmtUeXBlXCI6XCJ1cmxcIixcImxpbmtWYWx1ZVwiOlwiXCJ9LHtcInVybFwiOlwiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xaTdkaHF2ZXEwRWhGUk4wczhDZTktRHlqamgwMDBQeFImc3o9dzEwMDBcIixcImxpbmtUeXBlXCI6XCJ1cmxcIixcImxpbmtWYWx1ZVwiOlwiXCJ9LHtcInVybFwiOlwiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xMlRZT1dKYVgxWTJhMDVQbmRiSExsNE5iUGg5Z3JGZWomc3o9dzEwMDBcIixcImxpbmtUeXBlXCI6XCJ1cmxcIixcImxpbmtWYWx1ZVwiOlwiXCJ9XSIsIuaMiemIleWtl+mrlCI6IumgkOioreWtl+mrlCIsImZhbGxiYWNrX2lkIjoiYnRuX214NXhjbjhiXzQ5Z283cTMwIn1d";
     const RAW_SLIDES_DATA = "W10=";
     const RAW_FLEX_MSG_DATA = "e30=";
 
     if (isAutoShare) {
-        let preloadedFlexMsg = decodeBase64Safe(RAW_FLEX_MSG_DATA);
-        
+        const renderShareNotice = (messageText, actionUrl) => {
+            const safeMsg = String(messageText || '').replace(/</g, '<').replace(/>/g, '>');
+            const actionHtml = actionUrl
+                ? '<a href="' + actionUrl + '" style="display:inline-block;margin-top:16px;padding:12px 24px;background:#111827;color:#ffffff;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;">返回名片頁</a>'
+                : '';
+            document.body.innerHTML = '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;color:#1f2937;"><p style="max-width:320px;line-height:1.6;font-size:15px;margin:0;">' + safeMsg + '</p>' + actionHtml + '</div>';
+        };
+
+        const preloadedFlexMsg = decodeBase64Safe(RAW_FLEX_MSG_DATA);
+        const fallbackCardUrl = window.location.href.split('?')[0];
+
         liff.init({ liffId: LIFF_ID }).then(() => {
             if (!liff.isLoggedIn()) {
                 liff.login({ redirectUri: window.location.href });
                 return;
             }
             if (!liff.isApiAvailable('shareTargetPicker')) {
-                alert('請在 LINE App 內開啟，或確認後台已開啟 Share Target Picker 權限。');
-                liff.closeWindow();
+                renderShareNotice('請於 LINE 應用程式內開啟，並確認已啟用 Share Target Picker 權限。', fallbackCardUrl);
                 return;
             }
-            if (preloadedFlexMsg && preloadedFlexMsg.type === 'carousel') {
+            if (preloadedFlexMsg && preloadedFlexMsg.type === 'carousel' && Array.isArray(preloadedFlexMsg.contents) && preloadedFlexMsg.contents.length > 0) {
                 liff.shareTargetPicker([{
-                    type: "flex", 
-                    altText: "劉柚宸may 的專屬電子名片", 
+                    type: "flex",
+                    altText: "劉柚宸may 的專屬電子名片",
                     contents: preloadedFlexMsg
-                }]).then(() => {
-                    liff.closeWindow();
+                }]).then((res) => {
+                    if (res && liff.isInClient()) {
+                        liff.closeWindow();
+                    } else {
+                        renderShareNotice('已開啟分享流程，若未自動關閉可返回名片頁。', fallbackCardUrl);
+                    }
                 }).catch(() => {
-                    liff.closeWindow();
+                    renderShareNotice('已取消或中斷好友選擇，可返回名片頁重新操作。', fallbackCardUrl);
                 });
             } else {
-                alert('尚未建立 LINE 輪播卡片，請先至後台「LINE輪播」新增卡片並儲存。');
-                liff.closeWindow();
+                renderShareNotice('尚未建立 LINE 輪播卡片，請先至後台「LINE輪播」新增卡片並儲存。', fallbackCardUrl);
             }
-        }).catch(() => liff.closeWindow());
+        }).catch(() => {
+            renderShareNotice('LINE 連線初始化失敗，請稍後再試。', fallbackCardUrl);
+        });
 
     } else {
         const { createApp, ref, computed, onMounted } = Vue;
@@ -249,26 +262,46 @@
                 return map[fontName] || "sans-serif";
             };
 
-            const buildFinalLink = (type, value) => {
-                if (!value) return "#";
-                if (type === "tel") return value.startsWith("tel:") ? value : "tel:" + value;
-                if (type === "email") return value.startsWith("mailto:") ? value : "mailto:" + value;
-                if (type === "share" || String(value).includes("social-plugins.line.me") || String(value).includes("line.me/R/msg") || String(value).includes("liff.line.me")) {
-                    if (String(value).includes("liff.line.me")) return value;
-                    let shareText = "";
-                    if (String(value).includes("text=")) shareText = decodeURIComponent(value.split("text=")[1]);
-                    else {
-                        let customPath = profile.value['個人頁個性化網址'] || profile.value['會員ID'];
-                        shareText = "哈囉！這是「" + (profile.value['顯示名稱'] || "我") + "」的電子名片，請點擊連結查看：\nhttps://rubybranddesign-cloud.github.io/e-line-card-share/" + customPath + "/";
+            const buildShareLiffUrl = (value) => {
+                const rawVal = String(value || "").trim();
+                const memberId = String(profile.value['會員ID'] || "").trim();
+                const customPath = String(profile.value['個人頁個性化網址'] || memberId || "").trim();
+                if (rawVal.includes("liff.line.me")) {
+                    return rawVal;
+                }
+                const targetId = memberId || customPath;
+                if (targetId) {
+                    return "https://liff.line.me/" + LIFF_ID + "?id=" + encodeURIComponent(targetId) + "&autoShare=true";
+                }
+                let shareText = "";
+                if (rawVal.includes("text=")) {
+                    try {
+                        shareText = decodeURIComponent(rawVal.split("text=")[1]);
+                    } catch (e) {
+                        shareText = rawVal.split("text=")[1];
                     }
-                    return "https://social-plugins.line.me/lineit/share?text=" + encodeURIComponent(shareText);
+                } else {
+                    const displayName = profile.value['顯示名稱'] || "我";
+                    const cardUrl = customPath ? ("https://rubybranddesign-cloud.github.io/e-line-card-share/" + customPath + "/") : window.location.href;
+                    shareText = "哈囉！這是「" + displayName + "」的電子名片，請點擊連結查看：\n" + cardUrl;
                 }
+                return "https://social-plugins.line.me/lineit/share?text=" + encodeURIComponent(shareText);
+            };
+
+            const buildFinalLink = (type, value) => {
+                const strVal = String(value || "").trim();
+                if (type === "share" || strVal.includes("social-plugins.line.me") || strVal.includes("line.me/R/msg") || strVal.includes("liff.line.me")) {
+                    return buildShareLiffUrl(strVal);
+                }
+                if (!strVal) return "#";
+                if (type === "tel") return strVal.startsWith("tel:") ? strVal : "tel:" + strVal;
+                if (type === "email") return strVal.startsWith("mailto:") ? strVal : "mailto:" + strVal;
                 if (type === "line" || type === "line_personal") {
-                    if (value.startsWith("http")) return value;
-                    return "https://line.me/ti/p/~" + value.replace("@", "%40");
+                    if (strVal.startsWith("http")) return strVal;
+                    return "https://line.me/ti/p/~" + strVal.replace("@", "%40");
                 }
-                if (!value.startsWith("http") && !value.startsWith("mailto:") && !value.startsWith("tel:")) return "https://" + value;
-                return value;
+                if (!strVal.startsWith("http") && !strVal.startsWith("mailto:") && !strVal.startsWith("tel:")) return "https://" + strVal;
+                return strVal;
             };
 
             const trackClickAsync = (btn, index, specificType) => {
