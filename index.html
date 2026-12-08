@@ -24,8 +24,8 @@
 <body class="flex justify-center">
   <div id="app" v-cloak class="w-full max-w-md min-h-screen flex flex-col items-center relative overflow-y-auto no-scrollbar shadow-2xl transition-all duration-500" :style="{ backgroundColor: safeBgColor }">
     
-    <!-- 一般瀏覽模式的讀取圈圈（轉發模式下不顯示，避免重複轉圈） -->
-    <div v-if="isLoading && !isAutoShare" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm">
+    
+    <div v-if="isLoading &amp;&amp; !isAutoShare" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm">
       <i class="ph ph-spinner animate-spin text-pink-500 mb-4" style="font-size: 51px;"></i>
       <p class="text-gray-500 font-bold" style="font-size: 19px;">資料準備中...</p>
     </div>
@@ -35,9 +35,9 @@
       <p class="text-gray-800 font-bold text-center" style="font-size: 19px;">{{ errorMessage }}</p>
     </div>
 
-    <!-- 轉發過渡畫面：只要是轉發模式，一進入網頁直接秒顯此畫面 -->
+    
     <transition name="fade">
-      <div v-if="!errorMessage && isAutoShare" class="absolute inset-0 z-50 bg-white/90 backdrop-blur-md flex flex-col items-center justify-center text-center h-screen">
+      <div v-if="!errorMessage &amp;&amp; isAutoShare" class="absolute inset-0 z-50 bg-white/90 backdrop-blur-md flex flex-col items-center justify-center text-center h-screen">
         <div class="w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center mb-6">
            <i class="ph-fill ph-paper-plane-tilt text-[#06C755] animate-pulse" style="font-size: 39px;"></i>
         </div>
@@ -48,10 +48,10 @@
     </transition>
 
     <transition name="fade">
-      <div v-if="!isLoading && !errorMessage && !isAutoShare" class="w-full flex flex-col items-center pb-16 relative min-h-full">
+      <div v-if="!isLoading &amp;&amp; !errorMessage &amp;&amp; !isAutoShare" class="w-full flex flex-col items-center pb-16 relative min-h-full">
         
-        <div v-if="profile['背景圖片URL']" class="relative w-full aspect-[4/5] shrink-0 bg-cover bg-center flex flex-col justify-end items-center" :style="{ backgroundImage: `url(${profile['背景圖片URL']})` }">
-            <div class="absolute bottom-0 left-0 w-full h-[50%]" :style="{ backgroundImage: `linear-gradient(to top, ${safeBgColor} 0%, transparent 100%)` }"></div>
+        <div v-if="profile['背景圖片URL']" class="relative w-full aspect-[4/5] shrink-0 bg-cover bg-center flex flex-col justify-end items-center" :style="{ backgroundImage: &#96;url(${profile['背景圖片URL']})&#96; }">
+            <div class="absolute bottom-0 left-0 w-full h-[50%]" :style="{ backgroundImage: &#96;linear-gradient(to top, ${safeBgColor} 0%, transparent 100%)&#96; }"></div>
         </div>
         <div v-else class="relative w-full h-[150px] shrink-0"></div>
 
@@ -80,8 +80,8 @@
                 <a v-if="profile['TikTok連結']" :href="profile['TikTok連結']" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || '#000000' }"><i class="ph-fill ph-tiktok-logo" style="font-size: 37px;"></i></a>
             </div>
 
-            <div v-if="profile['YouTube影音連結'] && getYoutubeEmbedUrl(profile['YouTube影音連結'])" class="w-full mb-8 overflow-hidden shadow-sm aspect-video bg-black shrink-0" style="border-radius: 13px;">
-                <iframe :src="`https://www.youtube.com/embed/${getYoutubeEmbedUrl(profile['YouTube影音連結'])}`" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div v-if="profile['YouTube影音連結'] &amp;&amp; getYoutubeEmbedUrl(profile['YouTube影音連結'])" class="w-full mb-8 overflow-hidden shadow-sm aspect-video bg-black shrink-0" style="border-radius: 13px;">
+                <iframe :src="&#96;https://www.youtube.com/embed/${getYoutubeEmbedUrl(profile['YouTube影音連結'])}&#96;" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
 
             <div class="w-full space-y-4 pb-6">
@@ -117,7 +117,7 @@
         const isAutoShare = ref(false); 
         const safeBgColor = ref('#fefce8'); 
         
-        // 🚨 圖片修復防護網：強制將有問題的 thumbnail 轉為穩定的 uc 網址
+        
         const fixImageUrl = (url) => {
             if (!url) return '';
             if (typeof url === 'string' && url.includes('drive.google.com') && url.includes('thumbnail?id=')) {
@@ -127,16 +127,12 @@
             return url;
         };
 
-        //// 🚨 Flex 訊息物件圖片修復器 (極速秒開版)
         const fixFlexMsgImages = (flexObj) => {
             if (!flexObj) return flexObj;
             try {
                 let jsonStr = JSON.stringify(flexObj);
-                
-                // 🔥 終極正則表達式：不管試算表裡的網址長怎樣，全部攔截並轉換為極速直連 + 靜態版本號 (v=ruby01)
-                // 這樣可以立刻拯救女友手機的空白狀況，並且保證之後大家轉傳都是瞬間秒開！
-                jsonStr = jsonStr.replace(/https:\/\/drive\.google\.com\/(?:file\/d\/|uc\?export=view(?:&|\\u0026)id=|thumbnail\?id=)([a-zA-Z0-9_-]{25,})[^"]*/g, 'https://drive.google.com/thumbnail?id=$1&sz=w1080&v=ruby01');
-                
+                const cacheBuster = Date.now();
+                jsonStr = jsonStr.replace(/https:\/\/drive\.google\.com\/(?:file\/d\/|uc\?export=view(?:&|\\u0026)id=|thumbnail\?id=)([a-zA-Z0-9_-]{25,})[^"]*/g, 'https://drive.google.com/thumbnail?id=$1&sz=w1080&v=' + cacheBuster);
                 return JSON.parse(jsonStr);
             } catch (e) {
                 console.error("圖片修復器發生錯誤", e);
@@ -158,8 +154,8 @@
             if (type === 'share' || String(value).includes('social-plugins.line.me') || String(value).includes('line.me/R/msg')) {
                 let shareText = '';
                 if (String(value).includes('text=')) shareText = decodeURIComponent(value.split('text=')[1]);
-                else shareText = `哈囉！這是「${profile.value['顯示名稱'] || '我'}」的電子名片，請點擊連結查看：\nhttps://liff.line.me/${LIFF_ID}?id=${profile.value['會員ID']}`;
-                return `https://social-plugins.line.me/lineit/share?text=${encodeURIComponent(shareText)}`;
+                else shareText = `哈囉！這是「${profile.value['顯示名稱'] || '我'}」的電子名片，請點擊連結查看：\nhttps:
+                return `https:
             }
             if (type === 'line') {
                 if (value.startsWith('http')) return value;
@@ -210,54 +206,15 @@
             return;
           }
 
-          // 並行初始化 LIFF
+          
           const liffInitPromise = liff.init({ liffId: LIFF_ID }).catch(err => console.error("LIFF 初始化失敗", err));
-
-          // 🚀 快取優先機制（加入快取資料的清洗攔截）
-          if (isAutoShare.value) {
-              const cachedData = localStorage.getItem('e_card_cache_' + memberId);
-              if (cachedData) {
-                  try {
-                      const parsed = JSON.parse(cachedData);
-                      if (parsed && parsed.flexMsg) {
-                          // 🚨 這裡就是解決關鍵：強制清洗從本機快取讀出來的舊資料
-                          parsed.profile['大頭貼圖片URL'] = fixImageUrl(parsed.profile['大頭貼圖片URL']);
-                          parsed.profile['背景圖片URL'] = fixImageUrl(parsed.profile['背景圖片URL']);
-                          parsed.flexMsg = fixFlexMsgImages(parsed.flexMsg);
-
-                          profile.value = parsed.profile;
-                          flexMsg.value = parsed.flexMsg;
-                          
-                          await liffInitPromise;
-                          if (!liff.isLoggedIn()) {
-                              liff.login({ redirectUri: window.location.href });
-                              return;
-                          }
-                          
-                          if (liff.isApiAvailable('shareTargetPicker')) {
-                              isLoading.value = false;
-                              const res = await liff.shareTargetPicker([{
-                                  type: "flex",
-                                  altText: `${profile.value['顯示名稱'] || '專屬'} 的電子名片`,
-                                  contents: flexMsg.value
-                              }]);
-                              if (res) {
-                                  liff.closeWindow();
-                              } else {
-                                  isAutoShare.value = false;
-                              }
-                              return;
-                          }
-                      }
-                  } catch (e) {
-                      console.warn("暫存讀取與分享失敗，改由網路重新下載資料", e);
-                  }
-              }
-          }
+          try {
+              localStorage.removeItem('e_card_cache_' + memberId);
+          } catch (e) {}
 
           try {
-            // 背景非同步向 GAS 伺服器載入最新資料
-            const fetchPromise = fetch(`${GAS_API_URL}?action=getData&id=${memberId}`).then(res => res.json());
+            
+            const fetchPromise = fetch(`${GAS_API_URL}?action=getData&id=${memberId}&_t=${Date.now()}`, { cache: 'no-store' }).then(res => res.json());
 
             const [_, data] = await Promise.all([liffInitPromise, fetchPromise]);
 
@@ -265,13 +222,13 @@
               const customUrl = data.profile['個人頁個性化網址'];
               const targetPathName = customUrl ? customUrl : memberId;
 
-              // 🚨 防護網：強制跳轉 (如果網址列沒有正確的個性化路徑，立刻換網址，且不干擾 autoShare)
+              
               if (!isAutoShare.value && !window.location.pathname.includes('/' + targetPathName + '/')) {
                   window.location.replace('https://rubybranddesign-cloud.github.io/e-line-card-share/' + targetPathName + '/');
-                  return; // 終止後續渲染
+                  return; 
               }
 
-              // 🚨 在資料指派前，強制替換圖片網址！
+              
               data.profile['大頭貼圖片URL'] = fixImageUrl(data.profile['大頭貼圖片URL']);
               data.profile['背景圖片URL'] = fixImageUrl(data.profile['背景圖片URL']);
               data.flexMsg = fixFlexMsgImages(data.flexMsg);
@@ -292,17 +249,9 @@
               }
               document.body.style.backgroundColor = safeBgColor.value;
 
-              // 將最新且已經修復圖片網址的資料寫入快取
-              try {
-                  localStorage.setItem('e_card_cache_' + memberId, JSON.stringify({
-                      profile: data.profile,
-                      flexMsg: data.flexMsg
-                  }));
-              } catch (e) {
-                  console.warn("快取寫入失敗", e);
-              }
+              
 
-              // 首次分享或無快取時之 GAS 後備載入點
+              
               if (isAutoShare.value && flexMsg.value) {
                   if (!liff.isLoggedIn()) {
                       liff.login({ redirectUri: window.location.href });
