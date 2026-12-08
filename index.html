@@ -127,12 +127,16 @@
             return url;
         };
 
+        
         const fixFlexMsgImages = (flexObj) => {
             if (!flexObj) return flexObj;
             try {
                 let jsonStr = JSON.stringify(flexObj);
-                const cacheBuster = Date.now();
-                jsonStr = jsonStr.replace(/https:\/\/drive\.google\.com\/(?:file\/d\/|uc\?export=view(?:&|\\u0026)id=|thumbnail\?id=)([a-zA-Z0-9_-]{25,})[^"]*/g, 'https://drive.google.com/thumbnail?id=$1&sz=w1080&v=' + cacheBuster);
+                
+                
+                
+                jsonStr = jsonStr.replace(/https:\/\/drive\.google\.com\/(?:file\/d\/|uc\?export=view(?:&|\\u0026)id=|thumbnail\?id=)([a-zA-Z0-9_-]{25,})[^"]*/g, 'https://drive.google.com/thumbnail?id=$1&sz=w1080&v=ruby01');
+                
                 return JSON.parse(jsonStr);
             } catch (e) {
                 console.error("圖片修復器發生錯誤", e);
@@ -208,13 +212,52 @@
 
           
           const liffInitPromise = liff.init({ liffId: LIFF_ID }).catch(err => console.error("LIFF 初始化失敗", err));
-          try {
-              localStorage.removeItem('e_card_cache_' + memberId);
-          } catch (e) {}
+
+          
+          if (isAutoShare.value) {
+              const cachedData = localStorage.getItem('e_card_cache_' + memberId);
+              if (cachedData) {
+                  try {
+                      const parsed = JSON.parse(cachedData);
+                      if (parsed && parsed.flexMsg) {
+                          
+                          parsed.profile['大頭貼圖片URL'] = fixImageUrl(parsed.profile['大頭貼圖片URL']);
+                          parsed.profile['背景圖片URL'] = fixImageUrl(parsed.profile['背景圖片URL']);
+                          parsed.flexMsg = fixFlexMsgImages(parsed.flexMsg);
+
+                          profile.value = parsed.profile;
+                          flexMsg.value = parsed.flexMsg;
+                          
+                          await liffInitPromise;
+                          if (!liff.isLoggedIn()) {
+                              liff.login({ redirectUri: window.location.href });
+                              return;
+                          }
+                          
+                          if (liff.isApiAvailable('shareTargetPicker')) {
+                              isLoading.value = false;
+                              const res = await liff.shareTargetPicker([{
+                                  type: "flex",
+                                  altText: `${profile.value['顯示名稱'] || '專屬'} 的電子名片`,
+                                  contents: flexMsg.value
+                              }]);
+                              if (res) {
+                                  liff.closeWindow();
+                              } else {
+                                  isAutoShare.value = false;
+                              }
+                              return;
+                          }
+                      }
+                  } catch (e) {
+                      console.warn("暫存讀取與分享失敗，改由網路重新下載資料", e);
+                  }
+              }
+          }
 
           try {
             
-            const fetchPromise = fetch(`${GAS_API_URL}?action=getData&id=${memberId}&_t=${Date.now()}`, { cache: 'no-store' }).then(res => res.json());
+            const fetchPromise = fetch(`${GAS_API_URL}?action=getData&id=${memberId}`).then(res => res.json());
 
             const [_, data] = await Promise.all([liffInitPromise, fetchPromise]);
 
@@ -250,6 +293,14 @@
               document.body.style.backgroundColor = safeBgColor.value;
 
               
+              try {
+                  localStorage.setItem('e_card_cache_' + memberId, JSON.stringify({
+                      profile: data.profile,
+                      flexMsg: data.flexMsg
+                  }));
+              } catch (e) {
+                  console.warn("快取寫入失敗", e);
+              }
 
               
               if (isAutoShare.value && flexMsg.value) {
