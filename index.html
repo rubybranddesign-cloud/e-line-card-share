@@ -219,22 +219,33 @@
         };
 
         
-        const handleBtnClick = (event, btn, index) => {
+        const handleBtnClick = async (event, btn, index) => {
             const targetUrl = buildFinalLink(btn.type || 'url', btn['跳轉連結'] || btn.url);
             
             if (targetUrl && targetUrl.includes('autoShare=true')) {
                 event.preventDefault();
                 trackClickAsync(btn, index); 
                 
-                if (liff.isLoggedIn() && liff.isApiAvailable('shareTargetPicker') && flexMsg.value) {
-                    liff.shareTargetPicker([{
-                        type: "flex",
-                        altText: `${profile.value['顯示名稱'] || '專屬'} 的電子名片`,
-                        contents: flexMsg.value
-                    }]).catch(e => console.error("分享視窗關閉", e));
-                } else {
-                    window.location.href = targetUrl;
+                if (liff.isLoggedIn() && liff.isApiAvailable('shareTargetPicker')) {
+                    try {
+                        const memberId = profile.value['會員ID'];
+                        const latestData = await fetchCardDataDual(memberId);
+                        if (latestData && latestData.status === 'success' && latestData.flexMsg) {
+                            flexMsg.value = fixFlexMsgImages(latestData.flexMsg);
+                        }
+                        if (flexMsg.value) {
+                            await liff.shareTargetPicker([{
+                                type: "flex",
+                                altText: `${profile.value['顯示名稱'] || '專屬'} 的電子名片`,
+                                contents: flexMsg.value
+                            }]);
+                            return;
+                        }
+                    } catch (e) {
+                        console.error("即時更新並開啟分享視窗失敗", e);
+                    }
                 }
+                window.location.href = targetUrl;
                 return;
             }
             
@@ -255,7 +266,8 @@
                 .getCardDataJson(memberId);
             });
           }
-          const res = await fetch(`${GAS_API_URL}?action=getData&id=${memberId}&nocache=${Date.now()}`, { cache: 'no-store' });
+          const cacheBuster = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+          const res = await fetch(`${GAS_API_URL}?action=getData&id=${encodeURIComponent(memberId)}&_t=${cacheBuster}`, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP 錯誤狀態碼: ${res.status}`);
           return JSON.parse(await res.text());
         };
@@ -296,52 +308,15 @@
             return;
           }
 
+          try {
+              localStorage.removeItem('e_card_cache_' + memberId);
+          } catch (e) {}
+
           const liffInitPromise = withTimeout(liff.init({ liffId: LIFF_ID }), 10000, 'LIFF 初始化');
 
-          
           if (isAutoShare.value) {
               document.body.style.backgroundColor = '#ffffff';
-              const cachedData = localStorage.getItem('e_card_cache_' + memberId);
-              if (cachedData) {
-                  try {
-                      const parsed = JSON.parse(cachedData);
-                      if (parsed && parsed.flexMsg) {
-                          parsed.profile['大頭貼圖片URL'] = fixImageUrl(parsed.profile['大頭貼圖片URL']);
-                          parsed.profile['背景圖片URL'] = fixImageUrl(parsed.profile['背景圖片URL']);
-                          parsed.flexMsg = fixFlexMsgImages(parsed.flexMsg);
-
-                          profile.value = parsed.profile;
-                          flexMsg.value = parsed.flexMsg;
-
-                          await liffInitPromise;
-                          if (!liff.isLoggedIn()) {
-                              setOverlayStep('正在導向 LINE 登入…');
-                              liff.login({ redirectUri: window.location.href });
-                              return;
-                          }
-
-                          if (liff.isApiAvailable('shareTargetPicker')) {
-                              setOverlayStep('請在彈出的視窗中選擇要發送的對象');
-                              isLoading.value = false;
-                              const res = await liff.shareTargetPicker([{
-                                  type: "flex",
-                                  altText: `${profile.value['顯示名稱'] || '專屬'} 的電子名片`,
-                                  contents: flexMsg.value
-                              }]);
-                              if (res) {
-                                  liff.closeWindow();
-                                  return;
-                              } else {
-                                  hideOverlay();
-                                  isAutoShare.value = false;
-                                  isLoading.value = true;
-                              }
-                          }
-                      }
-                  } catch (e) {
-                      console.warn("暫存讀取與分享失敗，改由網路重新下載資料", e);
-                  }
-              }
+              setOverlayStep('正在同步最新名片資料…');
           }
 
           try {
@@ -377,15 +352,6 @@
                   safeBgColor.value = cleanColor;
               }
               document.body.style.backgroundColor = safeBgColor.value;
-
-              try {
-                  localStorage.setItem('e_card_cache_' + memberId, JSON.stringify({
-                      profile: data.profile,
-                      flexMsg: data.flexMsg
-                  }));
-              } catch (e) {
-                  console.warn("快取寫入失敗", e);
-              }
 
               
               if (isAutoShare.value && flexMsg.value) {
