@@ -4,325 +4,231 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>文筆網路科技有限公司 - 專屬電子名片</title>
-  <meta name="description" content="999999999999999999888888888888888888888 222222222222222222222 3333333333333 ...">
+  <meta name="description" content="▶️ 集團資源 ✅ 資深外貿B2B平台 ttnet.net & made-in-china.com ✅ 資深美國本土電商平台Doba &專業B2B線上交易平台CROV ✅ 美國在地化品牌建立公司inQbrands ✅ 亞馬遜全球開店 官方邀選第三方跨境代運營服務供應商">
   <meta property="og:title" content="文筆網路科技有限公司 - 專屬電子名片">
-  <meta property="og:description" content="999999999999999999888888888888888888888 222222222222222222222 3333333333333 ...">
-  <meta property="og:image" content="https://via.placeholder.com/150">
+  <meta property="og:description" content="▶️ 集團資源 ✅ 資深外貿B2B平台 ttnet.net & made-in-china.com ✅ 資深美國本土電商平台Doba &專業B2B線上交易平台CROV ✅ 美國在地化品牌建立公司inQbrands ✅ 亞馬遜全球開店 官方邀選第三方跨境代運營服務供應商">
+  <meta property="og:image" content="https://drive.google.com/thumbnail?id=1FHyIz9gyEv_hHZkw56Jms4X3bEt0nSZ-&sz=w1000">
   <meta property="og:type" content="website">
-
-  <!-- 網頁分頁 Logo、分享縮圖與手機「加入主畫面」專用 Icon -->
   <link rel="icon" href="https://drive.google.com/uc?export=view&id=1BQfcrTIFiSpntNeQbsjr_T2oUYgGeGRx" type="image/jpeg">
   <link rel="apple-touch-icon" href="https://drive.google.com/uc?export=view&id=1BQfcrTIFiSpntNeQbsjr_T2oUYgGeGRx">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@400;700;900&family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;700;900&family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
-    body { font-family: "Inter", "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "微軟正黑體", sans-serif; -webkit-tap-highlight-color: transparent; margin: 0; background-color: #22c55e; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { font-family: "Inter", "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; margin: 0; background-color: #fde047; }
     [v-cloak] { display: none !important; }
-    .fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }
-    .fade-enter-from, .fade-leave-to { opacity: 0; }
   </style>
-
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  
   <script>
     const decodedSearch = decodeURIComponent(window.location.search);
     const isAutoShare = decodedSearch.includes("autoShare=true");
     if (!isAutoShare) {
-        document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
-        document.write('<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"><\/script>');
-        document.write('<script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>');
+      document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
+      document.write('<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"><\/script>');
+      document.write('<script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>');
     }
   </script>
 </head>
+<body class="flex justify-center min-h-screen" style="background-color: #fde047; color: #333333;">
+  <div id="app" v-cloak class="w-full max-w-md min-h-screen flex flex-col items-center px-6 pt-12 pb-16">
+    <!-- 大頭貼與姓名副標 -->
+    <img :src="profile['大頭貼圖片URL'] || 'https://via.placeholder.com/150'" @error="$event.target.src='https://via.placeholder.com/150'" class="w-[100px] h-[100px] rounded-full object-cover border-[3px] border-white shadow-md mb-4">
+    <h1 class="text-2xl font-black tracking-widest text-center" :style="{ color: textColor, fontFamily: getFontFamily(profile['主標題字體']) }">{{ profile['顯示名稱'] }}</h1>
+    <p v-if="cfg.subtitle" class="text-sm font-medium tracking-wider mt-1.5 opacity-85 text-center" :style="{ color: textColor, fontFamily: getFontFamily(profile['敘述文字體']) }">{{ cfg.subtitle }}</p>
 
-<body class="flex justify-center" style="background-color: #22c55e;">
-  
-  <div id="app" v-cloak class="w-full max-w-md min-h-screen flex flex-col items-center relative overflow-y-auto no-scrollbar shadow-2xl transition-all duration-500">
-    <transition name="fade">
-      <div v-show="!isAutoShare" class="w-full flex flex-col items-center pb-16 relative min-h-full">
-        
-        <div v-if="profile['背景圖片URL']" class="relative w-full aspect-[4/5] shrink-0 bg-cover bg-center flex flex-col justify-end items-center" :style="{ backgroundImage: 'url(' + profile['背景圖片URL'] + ')' }">
-            <div class="absolute bottom-0 left-0 w-full h-[50%]" :style="{ backgroundImage: 'linear-gradient(to top, ' + safeBgColor + ' 0%, transparent 100%)' }"></div>
-        </div>
-        <div v-else class="relative w-full h-[150px] shrink-0"></div>
+    <!-- 服務項目膠囊標籤 -->
+    <div v-if="tagList.length > 0" class="w-full mt-7">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="h-[1px] flex-1 bg-current opacity-20"></div>
+        <span class="text-xs font-bold tracking-widest opacity-85" style="color: #333333;">服務項目</span>
+        <div class="h-[1px] flex-1 bg-current opacity-20"></div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2">
+        <span v-for="(tag, idx) in tagList" :key="idx" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/85 backdrop-blur-sm shadow-sm text-gray-800">{{ tag }}</span>
+      </div>
+    </div>
 
-        <div class="relative z-10 -mt-[60px] mb-4 flex justify-center w-full">
-            <!-- ⚡️ 防護 1：大頭貼如果載入失敗，自動換成預設圖 -->
-            <img :src="profile['大頭貼圖片URL'] || 'https://via.placeholder.com/150'" @error="$event.target.src='https://via.placeholder.com/150?text=Avatar'" class="w-[100px] h-[100px] rounded-full object-cover shadow-sm border-[4px]" :style="{ borderColor: safeBgColor }">
-        </div>
+    <!-- 白色聯絡卡片 -->
+    <div v-if="cfg.contactPhone || cfg.contactEmail || cfg.contactLine" class="w-full bg-white rounded-3xl p-5 shadow-sm mt-7 text-gray-800">
+      <div class="grid grid-cols-3 gap-2.5 mb-3">
+        <a v-if="cfg.contactPhone" :href="'tel:' + cfg.contactPhone" class="bg-gray-100 hover:bg-gray-200 transition rounded-2xl py-3 flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-gray-700"><i class="ph ph-phone text-xl"></i><span>撥電話</span></a>
+        <div v-else class="bg-gray-50 rounded-2xl py-3 flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-gray-300"><i class="ph ph-phone text-xl"></i><span>撥電話</span></div>
+        <a v-if="cfg.contactLine" :href="buildLineAddUrl(cfg.contactLine)" target="_blank" class="bg-gray-100 hover:bg-gray-200 transition rounded-2xl py-3 flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-gray-700"><i class="ph ph-chat-circle text-xl"></i><span>加 LINE</span></a>
+        <div v-else class="bg-gray-50 rounded-2xl py-3 flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-gray-300"><i class="ph ph-chat-circle text-xl"></i><span>加 LINE</span></div>
+        <a v-if="cfg.contactEmail" :href="'mailto:' + cfg.contactEmail" class="bg-gray-100 hover:bg-gray-200 transition rounded-2xl py-3 flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-gray-700"><i class="ph ph-envelope-simple text-xl"></i><span>寄 Email</span></a>
+        <div v-else class="bg-gray-50 rounded-2xl py-3 flex flex-col items-center justify-center gap-1.5 text-xs font-bold text-gray-300"><i class="ph ph-envelope-simple text-xl"></i><span>寄 Email</span></div>
+      </div>
+      <button @click="downloadVCard" class="w-full py-3 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:opacity-90 transition" style="background-color: #ef4444;">
+        <i class="ph ph-user-plus text-lg"></i> 存到手機聯絡人
+      </button>
+      <div class="mt-4 pt-3 border-t border-gray-100 space-y-2 text-xs">
+        <div v-if="cfg.contactPhone" class="flex items-center"><span class="w-14 font-bold shrink-0" style="color: #ef4444;">手機</span><span class="text-gray-700 font-medium">{{ cfg.contactPhone }}</span></div>
+        <div v-if="cfg.contactEmail" class="flex items-center"><span class="w-14 font-bold shrink-0" style="color: #ef4444;">Email</span><span class="text-gray-700 font-medium break-all">{{ cfg.contactEmail }}</span></div>
+        <div v-if="cfg.contactLine" class="flex items-center"><span class="w-14 font-bold shrink-0" style="color: #ef4444;">LINE</span><span class="text-gray-700 font-medium">{{ cfg.contactLine }}</span></div>
+      </div>
+    </div>
 
-        <div class="relative z-10 w-full flex flex-col items-center px-8">
-            <h1 class="font-black text-center mb-5 tracking-[0.15em]" :style="{ color: profile['全域文字顏色'] || '#1a1a1a', fontSize: '27px', fontFamily: getFontFamily(profile['主標題字體'] || profile.titleFont) }">{{ profile['顯示名稱'] }}</h1>
-            <p class="text-center whitespace-pre-wrap leading-[2.5] tracking-widest w-full break-words opacity-90 mb-8 font-medium" :style="{ color: profile['全域文字顏色'] || '#1a1a1a', fontSize: '16px', fontFamily: getFontFamily(profile['敘述文字體'] || profile.bioFont) }">{{ profile['個人簡介文字'] }}</p>
-            
-            <div v-if="hasSocialLinks" class="flex flex-wrap gap-4 mt-5 mb-8 justify-center items-center">
-                <a v-if="profile['FB連結'] || profile.fbUrl" :href="profile['FB連結'] || profile.fbUrl" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || profile.socialIconColor || '#000000' }"><i class="ph-fill ph-facebook-logo" style="font-size: 37px;"></i></a>
-                <a v-if="profile['IG連結'] || profile.igUrl" :href="profile['IG連結'] || profile.igUrl" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || profile.socialIconColor || '#000000' }"><i class="ph-fill ph-instagram-logo" style="font-size: 37px;"></i></a>
-                <a v-if="profile['Threads連結'] || profile.threadsUrl" :href="profile['Threads連結'] || profile.threadsUrl" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || profile.socialIconColor || '#000000' }"><i class="ph-fill ph-threads-logo" style="font-size: 37px;"></i></a>
-                <a v-if="profile['TikTok連結'] || profile.tiktokUrl" :href="profile['TikTok連結'] || profile.tiktokUrl" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || profile.socialIconColor || '#000000' }"><i class="ph-fill ph-tiktok-logo" style="font-size: 37px;"></i></a>
-                <a v-if="profile['YouTube頻道連結（給社群 Icon 專用，以免跟原本的影音嵌入衝突）'] || profile.ytChannelUrl" :href="profile['YouTube頻道連結（給社群 Icon 專用，以免跟原本的影音嵌入衝突）'] || profile.ytChannelUrl" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || profile.socialIconColor || '#000000' }"><i class="ph-fill ph-youtube-logo" style="font-size: 37px;"></i></a>
-                <a v-if="profile['WhatsApp連結'] || profile.whatsappUrl" :href="profile['WhatsApp連結'] || profile.whatsappUrl" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || profile.socialIconColor || '#000000' }"><i class="ph-fill ph-whatsapp-logo" style="font-size: 37px;"></i></a>
-                <a v-if="profile['LinkedIn連結'] || profile.linkedinUrl" :href="profile['LinkedIn連結'] || profile.linkedinUrl" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || profile.socialIconColor || '#000000' }"><i class="ph-fill ph-linkedin-logo" style="font-size: 37px;"></i></a>
-                <a v-if="profile['Podcast連結'] || profile.podcastUrl" :href="profile['Podcast連結'] || profile.podcastUrl" target="_blank" class="hover:opacity-70 transition flex items-center justify-center" :style="{ color: profile['社群Icon顏色'] || profile.socialIconColor || '#000000' }"><i class="ph-fill ph-microphone-stage" style="font-size: 37px;"></i></a>
-            </div>
+    <!-- 關於我們 -->
+    <div v-if="cfg.aboutUs" class="w-full mt-7">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-bold tracking-widest shrink-0 opacity-85" style="color: #333333;">關於我們</span>
+        <div class="h-[1px] flex-1 bg-current opacity-20"></div>
+      </div>
+      <p class="text-sm leading-relaxed whitespace-pre-wrap opacity-90" :style="{ color: textColor, fontFamily: getFontFamily(profile['敘述文字體']) }">{{ cfg.aboutUs }}</p>
+    </div>
 
-            <div v-if="profile['YouTube影音連結'] && getVideoData(profile['YouTube影音連結'])" class="relative w-full mb-8 overflow-hidden shadow-sm aspect-video bg-black shrink-0" style="border-radius: 13px;">
-                <iframe v-if="getVideoData(profile['YouTube影音連結']).type !== 'html5'" :src="getVideoData(profile['YouTube影音連結']).embedUrl" class="absolute inset-0 w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                <video v-if="getVideoData(profile['YouTube影音連結']).type === 'html5'" :src="getVideoData(profile['YouTube影音連結']).embedUrl" class="absolute inset-0 w-full h-full" controls playsinline controlslist="nodownload"></video>
-            </div>
-            
-            <div class="w-full space-y-4 pb-6">
-              <template v-for="(btn, index) in buttons" :key="index">
-                <a v-if="btn['按鈕類型'] !== 'image'" :href="buildFinalLink(btn.type || 'url', btn['跳轉連結'] || btn.url)" target="_blank" @click="trackClickAsync(btn, index)" class="w-full flex items-center justify-center font-bold px-4 py-[16px] transition cursor-pointer relative overflow-hidden group shadow-sm transform hover:opacity-90" :style="{ backgroundColor: btn['按鈕背景顏色'] || '#D2B992', color: btn['按鈕文字顏色'] || '#000000', borderRadius: '13px', textDecoration: 'none', fontFamily: getFontFamily(btn['按鈕字體'] || btn.font) }">
-                  <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  <span class="tracking-[0.1em]" style="font-size: 17px;">{{ btn['按鈕文字'] || btn.title }}</span>
-                </a>
-                
-                <div v-else class="w-full aspect-[4/5] relative rounded-[13px] overflow-hidden shadow-sm group transform transition hover:opacity-[0.98] select-none touch-pan-y" 
-                     @touchstart="handleTouchStart($event)" 
-                     @touchend="handleTouchEnd($event, btn)">
-                  <a :href="buildFinalLink(btn.images[btn.currentImgIdx || 0]?.linkType || btn.type || 'url', btn.images[btn.currentImgIdx || 0]?.linkValue || btn['跳轉連結'] || btn.url)" target="_blank" @click="trackClickAsync(btn, index)" class="block w-full h-full relative cursor-pointer bg-gray-100">
-                    <transition-group name="fade">
-                      <!-- ⚡️ 防護 2：按鈕圖片如果載入失敗，自動換成預設圖 -->
-                      <img v-for="(imgObj, i) in btn.images" :key="imgObj.url + i" v-show="(btn.currentImgIdx || 0) === i" :src="imgObj.url" @error="$event.target.src='https://via.placeholder.com/600x750?text=Image+Error'" class="absolute inset-0 w-full h-full object-cover">
-                    </transition-group>
-                  </a>
-                  <div v-if="btn.images && btn.images.length > 1" class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20 pointer-events-none">
-                    <div v-for="(imgObj, i) in btn.images" :key="'dot'+i" class="w-2 h-2 rounded-full transition-all duration-300 shadow-sm" :class="(btn.currentImgIdx || 0) === i ? 'bg-white scale-110' : 'bg-white/50'"></div>
-                  </div>
-                  <button v-if="btn.images && btn.images.length > 1" @click.stop.prevent="prevImg(btn)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/20 text-white rounded-full w-8 h-8 flex items-center justify-center z-20 hover:bg-black/50 transition opacity-0 lg:group-hover:opacity-100"><i class="ph-bold ph-caret-left text-lg"></i></button>
-                  <button v-if="btn.images && btn.images.length > 1" @click.stop.prevent="nextImg(btn)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/20 text-white rounded-full w-8 h-8 flex items-center justify-center z-20 hover:bg-black/50 transition opacity-0 lg:group-hover:opacity-100"><i class="ph-bold ph-caret-right text-lg"></i></button>
-                </div>
-              </template>
-            </div>
+    <!-- 可以找我的事 -->
+    <div v-if="serviceRows.length > 0" class="w-full mt-7">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-bold tracking-widest shrink-0 opacity-85" style="color: #333333;">可以找我的事</span>
+        <div class="h-[1px] flex-1 bg-current opacity-20"></div>
+      </div>
+      <div class="space-y-2.5">
+        <template v-for="(item, idx) in serviceRows" :key="idx">
+          <a v-if="item.url" :href="buildServiceUrl(item.url)" target="_blank" class="w-full bg-white rounded-full px-5 py-3 flex justify-between items-center shadow-sm hover:opacity-90 active:scale-[0.99] transition cursor-pointer" style="text-decoration: none;">
+            <span class="text-sm font-bold" style="color: #ef4444;">{{ item.name }}</span>
+            <span class="text-sm font-bold" style="color: #ef4444;">{{ item.price }}</span>
+          </a>
+          <div v-else class="w-full bg-white rounded-full px-5 py-3 flex justify-between items-center shadow-sm">
+            <span class="text-sm font-bold" style="color: #ef4444;">{{ item.name }}</span>
+            <span class="text-sm font-bold" style="color: #ef4444;">{{ item.price }}</span>
+          </div>
+        </template>
+      </div>
+    </div>
 
-            <div v-if="slides && slides.length > 0" class="w-full mt-4 pb-10">
-                <div class="flex items-center gap-3 mb-5 px-2">
-                    <div class="h-[1px] flex-1 bg-black/10" :style="{ backgroundColor: profile['全域文字顏色'] || '#1a1a1a', opacity: 0.15 }"></div>
-                    <span class="font-black tracking-widest text-xs uppercase" :style="{ color: profile['全域文字顏色'] || '#1a1a1a', opacity: 0.6 }">Highlights</span>
-                    <div class="h-[1px] flex-1 bg-black/10" :style="{ backgroundColor: profile['全域文字顏色'] || '#1a1a1a', opacity: 0.15 }"></div>
-                </div>
-                <div class="flex gap-4 overflow-x-auto no-scrollbar px-2 pb-6 snap-x snap-mandatory items-stretch">
-                    <div v-for="slide in slides" :key="slide.id" class="snap-center shrink-0 w-[245px] rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/20 flex flex-col relative transform transition hover:-translate-y-1" :style="{ backgroundColor: slide.bgColor || '#ffffff' }">
-                        <div class="w-full aspect-[1080/1680] relative overflow-hidden bg-gray-100 border-b border-gray-100/50">
-                            <!-- ⚡️ 防護 3：輪播圖片如果載入失敗，自動換成預設圖 -->
-                            <img v-if="slide.imageUrl" :src="slide.imageUrl" @error="$event.target.src='https://via.placeholder.com/1080x1680?text=Slide+Error'" class="absolute inset-0 w-full h-full object-cover">
-                            <div v-else class="absolute inset-0 flex items-center justify-center text-gray-300 bg-gray-50"><i class="ph-fill ph-image text-4xl"></i></div>
-                        </div>
-                        <div v-if="slide.buttons && slide.buttons.length > 0" class="pt-[13px] pb-[12px] px-[8px] flex flex-col gap-[10px] w-full relative z-10 flex-1 justify-end">
-                            <a v-for="(sBtn, bIdx) in slide.buttons" :key="bIdx" :href="buildFinalLink(sBtn.type, sBtn.linkValue)" target="_blank" @click="trackClickAsync({ '跳轉連結': sBtn.linkValue, '按鈕ID': slide.id, '按鈕文字': sBtn.title }, bIdx, 'slide')" class="w-full text-center py-[10px] rounded-lg text-[14px] font-bold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200" :style="{ backgroundColor: sBtn.color || '#6C0B22', color: slide.buttonTextColor || '#ffffff', fontFamily: getFontFamily(slide.buttonFont) }">
-                                {{ sBtn.title || '按鈕文字' }}
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <p class="mt-4 pb-12 font-medium tracking-wider text-gray-400 opacity-60" style="font-size: 14px;">
-              <a href="https://lin.ee/WKcncUr" target="_blank" class="hover:opacity-100 hover:text-gray-600 transition-all duration-300">
-                Powered by Ruby.Brand.Design
-              </a>
-            </p>
+    <!-- LINK 連結 (沿用主頁按鈕管理) -->
+    <div v-if="buttons.length > 0" class="w-full mt-7">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-bold tracking-widest shrink-0 opacity-85" style="color: #333333;">LINK 連結</span>
+        <div class="h-[1px] flex-1 bg-current opacity-20"></div>
+      </div>
+      <div class="space-y-3">
+        <template v-for="(btn, index) in buttons" :key="index">
+          <a v-if="btn['按鈕類型'] !== 'image'" :href="buildFinalLink(btn.type || 'url', btn['跳轉連結'] || btn.url)" target="_blank" @click="trackClickAsync(btn, index)" class="w-full flex items-center justify-center font-bold px-4 py-3.5 rounded-xl shadow-sm hover:opacity-90 transition text-sm tracking-wider" :style="{ backgroundColor: btn['按鈕背景顏色'] || '#ef4444', color: btn['按鈕文字顏色'] || '#ffffff', fontFamily: getFontFamily(btn['按鈕字體'] || btn.font) }">
+            {{ btn['按鈕文字'] || btn.title }}
+          </a>
+        </template>
+      </div>
+    </div>
+
+    <!-- 公司資訊 -->
+    <div v-if="cfg.companyName || cfg.companyAddress || cfg.companyPhone" class="w-full mt-7">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-bold tracking-widest shrink-0 opacity-85" style="color: #333333;">公司資訊</span>
+        <div class="h-[1px] flex-1 bg-current opacity-20"></div>
+      </div>
+      <div class="w-full bg-white rounded-3xl p-5 shadow-sm text-gray-800">
+        <h3 v-if="cfg.companyName" class="text-base font-black text-gray-900 mb-1">{{ cfg.companyName }}</h3>
+        <p v-if="cfg.companyAddress" class="text-xs text-gray-500 mb-4">{{ cfg.companyAddress }}</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a v-if="cfg.companyAddress" :href="'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.companyAddress)" target="_blank" class="py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition" style="background-color: #ef4444;"><i class="ph ph-navigation-arrow"></i> 導航</a>
+          <a v-if="cfg.companyPhone" :href="'tel:' + cfg.companyPhone" class="py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition" style="background-color: #ef4444;"><i class="ph ph-phone"></i> 公司電話</a>
         </div>
       </div>
-    </transition>
+    </div>
+
+    <!-- 分享這張名片 -->
+    <button @click="shareCardNative" type="button" class="mt-8 inline-block text-xs font-bold tracking-widest underline underline-offset-4 hover:opacity-70 transition opacity-85 bg-transparent border-0 cursor-pointer" style="color: #333333;">{{ shareCopied ? '已複製名片訊息！' : '分享這張名片' }}</button>
+    <p class="mt-6 text-xs font-medium tracking-wider opacity-60 text-center" style="color: #333333;">
+      <a href="https://lin.ee/WKcncUr" target="_blank" class="hover:opacity-100 transition-all duration-300" style="color: inherit; text-decoration: none;">
+        Powered by Ruby.Brand.Design
+      </a>
+    </p>
   </div>
 
   <script>
     const LIFF_ID = "2009561347-VUhbtrEC";
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwKN7tVF5tnRIIHDGyQ3KElB_BNstGbrWOikDG69EVB-pflciYpVCyVjLStZxpUMQvs/exec";
-
-    // 💡 終極安全解碼：Base64 字串還原為 JSON
-    function decodeBase64Safe(base64Str) {
-      try {
-        return JSON.parse(decodeURIComponent(escape(atob(base64Str))));
-      } catch(e) {
-        return null;
-      }
-    }
-
-    const RAW_PROFILE_DATA = "eyLmnIPlk6FJRCI6IjkyYThhZTRhLTQyMWItNDk5MS05MDliLWNlNzNmOWNkOGRmMiIsIuWkp+mgreiyvOWclueJh1VSTCI6IiIsIumhr+ekuuWQjeeosSI6IuaWh+ethue2sui3r+enkeaKgOaciemZkOWFrOWPuCIsIuWAi+S6uuewoeS7i+aWh+WtlyI6Ijk5OTk5OTk5OTk5OTk5OTk5OTg4ODg4ODg4ODg4ODg4ODg4ODg4OFxuMjIyMjIyMjIyMjIyMjIyMjIyMjIyXG4zMzMzMzMzMzMzMzMzXG4iLCLog4zmma/kuLvpoYzpoY/oibIiOiIjMjJjNTVlIiwi6IOM5pmv5ZyW54mHVVJMIjoiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xNnhubk9GMHZEVXU3OFIybDZibFJtVzZyV1FDWjZINlomc3o9dzEwMDAiLCLlhajln5/mloflrZfpoY/oibIiOiIjYjkxYzFjIiwi56S+576kSWNvbumhj+iJsiI6IiNiOTFjMWMiLCJGQumAo+e1kCI6IiIsIklH6YCj57WQIjoiIiwiTElORemAo+e1kCI6IiIsIlRpa1Rva+mAo+e1kCI6IiIsIue9rumgguaSreaUvueahOW9semfs+mAo+e1kCI6IiIsIuWtl+mrlOmiqOagvCI6IntcInRlbXBsYXRlVHlwZVwiOlwiY2xhc3NpY1wiLFwic3VidGl0bGVcIjpcIlwiLFwic2VydmljZVRhZ3NcIjpcIlwiLFwiY29udGFjdFBob25lXCI6XCJcIixcImNvbnRhY3RFbWFpbFwiOlwiXCIsXCJjb250YWN0TGluZVwiOlwiXCIsXCJhYm91dFVzXCI6XCJcIixcInNlcnZpY2VzTGlzdFwiOlwiXCIsXCJjb21wYW55TmFtZVwiOlwiXCIsXCJjb21wYW55QWRkcmVzc1wiOlwiXCIsXCJjb21wYW55UGhvbmVcIjpcIlwifSIsIuacgOW+jOabtOaWsOaZgumWkyI6IjIwMjYtMTItMTFUMDE6NDk6NTAuMjUxWiIsIuWAi+S6uumggeWAi+aAp+WMlue2suWdgCI6IiIsIlRocmVhZHPpgKPntZAiOiIiLCJXaGF0c0FwcOmAo+e1kCI6IiIsIkxpbmtlZElu6YCj57WQIjoiIiwiUG9kY2FzdOmAo+e1kCI6IiIsIldlQ2hhdOmAo+e1kCI6IiIsIllvdVR1YmXpoLvpgZPpgKPntZDvvIjntabnpL7nvqQgSWNvbiDlsIjnlKjvvIzku6XlhY3ot5/ljp/mnKznmoTlvbHpn7PltYzlhaXooZ3nqoHvvIkiOiIiLCLkuLvmqJnpoYzlrZfpq5QiOiLlnJPpq5QiLCLmlZjov7DmloflrZfpq5QiOiLpu5Hpq5QiLCJZb3VUdWJl5b2x6Z+z6YCj57WQIjoiIiwieXRVcmwiOiIiLCLmpbXnsKHniYjoqK3lrpoiOiJ7XCJ0ZW1wbGF0ZVR5cGVcIjpcImNsYXNzaWNcIixcInN1YnRpdGxlXCI6XCJcIixcInNlcnZpY2VUYWdzXCI6XCJcIixcImNvbnRhY3RQaG9uZVwiOlwiXCIsXCJjb250YWN0RW1haWxcIjpcIlwiLFwiY29udGFjdExpbmVcIjpcIlwiLFwiYWJvdXRVc1wiOlwiXCIsXCJzZXJ2aWNlc0xpc3RcIjpcIlwiLFwiY29tcGFueU5hbWVcIjpcIlwiLFwiY29tcGFueUFkZHJlc3NcIjpcIlwiLFwiY29tcGFueVBob25lXCI6XCJcIn0iLCJtZW1iZXJJZCI6IjkyYThhZTRhLTQyMWItNDk5MS05MDliLWNlNzNmOWNkOGRmMiJ9";
-    const RAW_BUTTONS_DATA = "W3si5oyJ6YiVSUQiOiJidG5fbXhpYnZpeGxfa28wcHAwOHUiLCLmnIPlk6FJRCI6IjkyYThhZTRhLTQyMWItNDk5MS05MDliLWNlNzNmOWNkOGRmMiIsIumhr+ekuuWNgOWhiiI6IlByb2ZpbGXpoIEiLCLmjpLluo/mlbjlrZciOjEsIuaMiemIleaWh+WtlyI6IiIsIui3s+i9iemAo+e1kCI6IiMiLCLmjInpiJXog4zmma/poY/oibIiOiIjZDRhZjM3Iiwi5oyJ6YiV5paH5a2X6aGP6ImyIjoiIzAwMDAwMCIsIkljb27lnJbniYdVUkwiOiIiLCLpu57mk4rnuL3mrKHmlbgiOjAsIuW7uueri+aZgumWkyI6IjIwMjYtMTItMTFUMDE6NDk6NTEuMDc3WiIsIuaMiemIlemhnuWeiyI6ImJ1dHRvbiIsIuWclueJh+a4heWWriI6IiIsIuWclueJh+ips+e0sOioreWumiI6IltdIiwi5oyJ6YiV5a2X6auUIjoi6aCQ6Kit5a2X6auUIiwiZmFsbGJhY2tfaWQiOiJidG5fbXhpYnZpeGxfa28wcHAwOHUifV0=";
-    const RAW_SLIDES_DATA = "W10=";
-    const RAW_FLEX_MSG_DATA = "e30=";
+    function decodeBase64Safe(s) { try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch(e) { return null; } }
+    const RAW_P = "eyLmnIPlk6FJRCI6IjkyYThhZTRhLTQyMWItNDk5MS05MDliLWNlNzNmOWNkOGRmMiIsIuWkp+mgreiyvOWclueJh1VSTCI6Imh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MUZIeUl6OWd5RXZfaEhaa3c1NkptczRYM2JFdDBuU1otJnN6PXcxMDAwIiwi6aGv56S65ZCN56ixIjoi5paH562G57ay6Lev56eR5oqA5pyJ6ZmQ5YWs5Y+4Iiwi5YCL5Lq657Ch5LuL5paH5a2XIjoi5bCI54efQW1hem9u6Leo5aKD6Zu75ZWG5Luj6YGL54efL+WMl+e+juWTgeeJjOWHuua1ty9CMkLpm7vllYblubPlj7AvUldE6Z+/5oeJ5byP57ay56uZL+WumOe2suWFp+WuuemBi+eHn1NFTyAv5LqS5YuV5byP6KGM6Yq3IC8gQUnoib7nrYbmmbrmhafliqnmiYsgLyDlhajpgJrot6/ooYzpirfii69cbiIsIuiDjOaZr+S4u+mhjOmhj+iJsiI6IiNmZGUwNDciLCLog4zmma/lnJbniYdVUkwiOiJodHRwczovL2RyaXZlLmdvb2dsZS5jb20vdGh1bWJuYWlsP2lkPTE2eG5uT0YwdkRVdTc4UjJsNmJsUm1XNnJXUUNaNkg2WiZzej13MTAwMCIsIuWFqOWfn+aWh+Wtl+mhj+iJsiI6IiMzMzMzMzMiLCLnpL7nvqRJY29u6aGP6ImyIjoiI2VmNDQ0NCIsIkZC6YCj57WQIjoiaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3R0bmV0YjJiIiwiSUfpgKPntZAiOiIiLCJMSU5F6YCj57WQIjoiIiwiVGlrVG9r6YCj57WQIjoiIiwi572u6aCC5pKt5pS+55qE5b2x6Z+z6YCj57WQIjoiIiwi5a2X6auU6aKo5qC8Ijoie1widGVtcGxhdGVUeXBlXCI6XCJtaW5pbWFsXCIsXCJzdWJ0aXRsZVwiOlwi5qWt5YuZ57aT55CG772c5Zq05LuV5p2xXCIsXCJzZXJ2aWNlVGFnc1wiOlwi5bCI54efQW1hem9u6Leo5aKD6Zu75ZWG5Luj6YGL54efL+WMl+e+juWTgeeJjOWHuua1ty9CMkLpm7vllYblubPlj7AvUldE6Z+/5oeJ5byP57ay56uZL+WumOe2suWFp+WuuemBi+eHn1NFTyAv5LqS5YuV5byP6KGM6Yq3IC8gQUnoib7nrYbmmbrmhafliqnmiYsgLyDlhajpgJrot6/ooYzpirfii69cIixcImNvbnRhY3RQaG9uZVwiOlwiMDkzMS01NDIwOTBcIixcImNvbnRhY3RFbWFpbFwiOlwic2VydmljZS5zdG9uZXllbkBnbWFpbC5jb21cIixcImNvbnRhY3RMaW5lXCI6XCJodHRwczovL2xpbmUubWUvdGkvcC9LcUhzNFl0NmhxXCIsXCJhYm91dFVzXCI6XCLilrbvuI8g6ZuG5ZyY6LOH5rqQXFxu4pyFIOizh+a3seWkluiyv0IyQuW5s+WPsCB0dG5ldC5uZXQgJiBtYWRlLWluLWNoaW5hLmNvbVxcbuKchSDos4fmt7Hnvo7lnIvmnKzlnJ/pm7vllYblubPlj7BEb2JhICblsIjmpa1CMkLnt5rkuIrkuqTmmJPlubPlj7BDUk9WXFxu4pyFIOe+juWci+WcqOWcsOWMluWTgeeJjOW7uueri+WFrOWPuGluUWJyYW5kc1xcbuKchSDkup7ppqzpgZzlhajnkIPplovlupcg5a6Y5pa56YKA6YG456ys5LiJ5pa56Leo5aKD5Luj6YGL54ef5pyN5YuZ5L6b5oeJ5ZWGXCIsXCJzZXJ2aWNlc0xpc3RcIjpcIlwiLFwiY29tcGFueU5hbWVcIjpcIuaWh+ethue2sui3r+enkeaKgOaciemZkOWFrOWPuFwiLFwiY29tcGFueUFkZHJlc3NcIjpcIuWPsOS4reWIhuWFrOWPuFwiLFwiY29tcGFueVBob25lXCI6XCIwOTMxLTU0MjA5MFwifSIsIuacgOW+jOabtOaWsOaZgumWkyI6IjIwMjYtMTItMTdUMTU6NDM6MDMuODc3WiIsIuWAi+S6uumggeWAi+aAp+WMlue2suWdgCI6IiIsIlRocmVhZHPpgKPntZAiOiIiLCJXaGF0c0FwcOmAo+e1kCI6IiIsIkxpbmtlZElu6YCj57WQIjoiIiwiUG9kY2FzdOmAo+e1kCI6IiIsIldlQ2hhdOmAo+e1kCI6IiIsIllvdVR1YmXpoLvpgZPpgKPntZDvvIjntabnpL7nvqQgSWNvbiDlsIjnlKjvvIzku6XlhY3ot5/ljp/mnKznmoTlvbHpn7PltYzlhaXooZ3nqoHvvIkiOiIiLCLkuLvmqJnpoYzlrZfpq5QiOiLlnJPpq5QiLCLmlZjov7DmloflrZfpq5QiOiLpu5Hpq5QiLCJZb3VUdWJl5b2x6Z+z6YCj57WQIjoiIiwieXRVcmwiOiIiLCLmpbXnsKHniYjoqK3lrpoiOiJ7XCJ0ZW1wbGF0ZVR5cGVcIjpcIm1pbmltYWxcIixcInN1YnRpdGxlXCI6XCLmpa3li5nntpPnkIbvvZzlmrTku5XmnbFcIixcInNlcnZpY2VUYWdzXCI6XCLlsIjnh59BbWF6b27ot6jlooPpm7vllYbku6PpgYvnh58v5YyX576O5ZOB54mM5Ye65rW3L0IyQumbu+WVhuW5s+WPsC9SV0Tpn7/mh4nlvI/ntrLnq5kv5a6Y57ay5YWn5a656YGL54efU0VPIC/kupLli5XlvI/ooYzpircgLyBBSeiJvuethuaZuuaFp+WKqeaJiyAvIOWFqOmAmui3r+ihjOmKt+KLr1wiLFwiY29udGFjdFBob25lXCI6XCIwOTMxLTU0MjA5MFwiLFwiY29udGFjdEVtYWlsXCI6XCJzZXJ2aWNlLnN0b25leWVuQGdtYWlsLmNvbVwiLFwiY29udGFjdExpbmVcIjpcImh0dHBzOi8vbGluZS5tZS90aS9wL0txSHM0WXQ2aHFcIixcImFib3V0VXNcIjpcIuKWtu+4jyDpm4blnJjos4fmupBcXG7inIUg6LOH5rex5aSW6LK/QjJC5bmz5Y+wIHR0bmV0Lm5ldCAmIG1hZGUtaW4tY2hpbmEuY29tXFxu4pyFIOizh+a3see+juWci+acrOWcn+mbu+WVhuW5s+WPsERvYmEgJuWwiOalrUIyQue3muS4iuS6pOaYk+W5s+WPsENST1ZcXG7inIUg576O5ZyL5Zyo5Zyw5YyW5ZOB54mM5bu656uL5YWs5Y+4aW5RYnJhbmRzXFxu4pyFIOS6nummrOmBnOWFqOeQg+mWi+W6lyDlrpjmlrnpgoDpgbjnrKzkuInmlrnot6jlooPku6PpgYvnh5/mnI3li5nkvpvmh4nllYZcIixcInNlcnZpY2VzTGlzdFwiOlwiXCIsXCJjb21wYW55TmFtZVwiOlwi5paH562G57ay6Lev56eR5oqA5pyJ6ZmQ5YWs5Y+4XCIsXCJjb21wYW55QWRkcmVzc1wiOlwi5Y+w5Lit5YiG5YWs5Y+4XCIsXCJjb21wYW55UGhvbmVcIjpcIjA5MzEtNTQyMDkwXCJ9IiwibWVtYmVySWQiOiI5MmE4YWU0YS00MjFiLTQ5OTEtOTA5Yi1jZTczZjljZDhkZjIifQ==", RAW_B = "W3si5oyJ6YiVSUQiOiJidG5fbXhpYnZpeGxfa28wcHAwOHUiLCLmnIPlk6FJRCI6IjkyYThhZTRhLTQyMWItNDk5MS05MDliLWNlNzNmOWNkOGRmMiIsIumhr+ekuuWNgOWhiiI6IlByb2ZpbGXpoIEiLCLmjpLluo/mlbjlrZciOjEsIuaMiemIleaWh+WtlyI6IiIsIui3s+i9iemAo+e1kCI6Imh0dHBzOi8vbGlmZi5saW5lLm1lLzIwMDk1NjEzNDctVlVoYnRyRUM/aWQ9OTJhOGFlNGEtNDIxYi00OTkxLTkwOWItY2U3M2Y5Y2Q4ZGYyJmF1dG9TaGFyZT10cnVlIiwi5oyJ6YiV6IOM5pmv6aGP6ImyIjoiI2Q0YWYzNyIsIuaMiemIleaWh+Wtl+mhj+iJsiI6IiMwMDAwMDAiLCJJY29u5ZyW54mHVVJMIjoiIiwi6bue5pOK57i95qyh5pW4IjowLCLlu7rnq4vmmYLplpMiOiIyMDI2LTEyLTE3VDE1OjQzOjA0LjE2MVoiLCLmjInpiJXpoZ7lnosiOiJpbWFnZSIsIuWclueJh+a4heWWriI6Imh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MUlSWGlZU0JxcWpKLWlpZWpndWh0cUIwTjV6ZG0xSW5wJnN6PXcxMDAwLGh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MVI3TU5zYWVxM3lRSjJJdGN3ZjBKWEdrX0ZWZVBrT0N2JnN6PXcxMDAwIiwi5ZyW54mH6Kmz57Sw6Kit5a6aIjoiW3tcInVybFwiOlwiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xSVJYaVlTQnFxakotaWllamd1aHRxQjBONXpkbTFJbnAmc3o9dzEwMDBcIixcImxpbmtUeXBlXCI6XCJ1cmxcIixcImxpbmtWYWx1ZVwiOlwiXCJ9LHtcInVybFwiOlwiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xUjdNTnNhZXEzeVFKMkl0Y3dmMEpYR2tfRlZlUGtPQ3Ymc3o9dzEwMDBcIixcImxpbmtUeXBlXCI6XCJ1cmxcIixcImxpbmtWYWx1ZVwiOlwiXCJ9XSIsIuaMiemIleWtl+mrlCI6IumgkOioreWtl+mrlCIsImZhbGxiYWNrX2lkIjoiYnRuX214aWJ2aXhsX2tvMHBwMDh1In0seyLmjInpiJVJRCI6ImJ0bl9teGljOTVwaV9ha2J1OGd0aCIsIuacg+WToUlEIjoiOTJhOGFlNGEtNDIxYi00OTkxLTkwOWItY2U3M2Y5Y2Q4ZGYyIiwi6aGv56S65Y2A5aGKIjoiUHJvZmlsZemggSIsIuaOkuW6j+aVuOWtlyI6Miwi5oyJ6YiV5paH5a2XIjoi6YKu5Lu25L6G5ZWPIiwi6Lez6L2J6YCj57WQIjoiaHR0cHM6Ly8jIiwi5oyJ6YiV6IOM5pmv6aGP6ImyIjoiI2Q0YWYzNyIsIuaMiemIleaWh+Wtl+mhj+iJsiI6IiMwMDAwMDAiLCJJY29u5ZyW54mHVVJMIjoiIiwi6bue5pOK57i95qyh5pW4IjowLCLlu7rnq4vmmYLplpMiOiIyMDI2LTEyLTE3VDE1OjQzOjA0LjE2NVoiLCLmjInpiJXpoZ7lnosiOiJidXR0b24iLCLlnJbniYfmuIXllq4iOiIiLCLlnJbniYfoqbPntLDoqK3lrpoiOiJbXSIsIuaMiemIleWtl+mrlCI6IumgkOioreWtl+mrlCIsImZhbGxiYWNrX2lkIjoiYnRuX214aWM5NXBpX2FrYnU4Z3RoIn0seyLmjInpiJVJRCI6ImJ0bl9teGljOWptbl9zOGxlY3YyYyIsIuacg+WToUlEIjoiOTJhOGFlNGEtNDIxYi00OTkxLTkwOWItY2U3M2Y5Y2Q4ZGYyIiwi6aGv56S65Y2A5aGKIjoiUHJvZmlsZemggSIsIuaOkuW6j+aVuOWtlyI6Mywi5oyJ6YiV5paH5a2XIjoi5YiG5Lqr5ZCN54mHIiwi6Lez6L2J6YCj57WQIjoiaHR0cHM6Ly9saWZmLmxpbmUubWUvMjAwOTU2MTM0Ny1WVWhidHJFQz9pZD05MmE4YWU0YS00MjFiLTQ5OTEtOTA5Yi1jZTczZjljZDhkZjImYXV0b1NoYXJlPXRydWUiLCLmjInpiJXog4zmma/poY/oibIiOiIjZDRhZjM3Iiwi5oyJ6YiV5paH5a2X6aGP6ImyIjoiIzAwMDAwMCIsIkljb27lnJbniYdVUkwiOiIiLCLpu57mk4rnuL3mrKHmlbgiOjAsIuW7uueri+aZgumWkyI6IjIwMjYtMTItMTdUMTU6NDM6MDQuMTY5WiIsIuaMiemIlemhnuWeiyI6ImJ1dHRvbiIsIuWclueJh+a4heWWriI6IiIsIuWclueJh+ips+e0sOioreWumiI6IltdIiwi5oyJ6YiV5a2X6auUIjoi6aCQ6Kit5a2X6auUIiwiZmFsbGJhY2tfaWQiOiJidG5fbXhpYzlqbW5fczhsZWN2MmMifV0=", RAW_C = "eyJ0ZW1wbGF0ZVR5cGUiOiJtaW5pbWFsIiwic3VidGl0bGUiOiLmpa3li5nntpPnkIbvvZzlmrTku5XmnbEiLCJzZXJ2aWNlVGFncyI6IuWwiOeHn0FtYXpvbui3qOWig+mbu+WVhuS7o+mBi+eHny/ljJfnvo7lk4HniYzlh7rmtbcvQjJC6Zu75ZWG5bmz5Y+wL1JXROmfv+aHieW8j+e2suermS/lrpjntrLlhaflrrnpgYvnh59TRU8gL+S6kuWLleW8j+ihjOmKtyAvIEFJ6Im+562G5pm65oWn5Yqp5omLIC8g5YWo6YCa6Lev6KGM6Yq34ouvIiwiY29udGFjdFBob25lIjoiMDkzMS01NDIwOTAiLCJjb250YWN0RW1haWwiOiJzZXJ2aWNlLnN0b25leWVuQGdtYWlsLmNvbSIsImNvbnRhY3RMaW5lIjoiaHR0cHM6Ly9saW5lLm1lL3RpL3AvS3FIczRZdDZocSIsImFib3V0VXMiOiLilrbvuI8g6ZuG5ZyY6LOH5rqQXG7inIUg6LOH5rex5aSW6LK/QjJC5bmz5Y+wIHR0bmV0Lm5ldCAmIG1hZGUtaW4tY2hpbmEuY29tXG7inIUg6LOH5rex576O5ZyL5pys5Zyf6Zu75ZWG5bmz5Y+wRG9iYSAm5bCI5qWtQjJC57ea5LiK5Lqk5piT5bmz5Y+wQ1JPVlxu4pyFIOe+juWci+WcqOWcsOWMluWTgeeJjOW7uueri+WFrOWPuGluUWJyYW5kc1xu4pyFIOS6nummrOmBnOWFqOeQg+mWi+W6lyDlrpjmlrnpgoDpgbjnrKzkuInmlrnot6jlooPku6PpgYvnh5/mnI3li5nkvpvmh4nllYYiLCJzZXJ2aWNlc0xpc3QiOiIiLCJjb21wYW55TmFtZSI6IuaWh+ethue2sui3r+enkeaKgOaciemZkOWFrOWPuCIsImNvbXBhbnlBZGRyZXNzIjoi5Y+w5Lit5YiG5YWs5Y+4IiwiY29tcGFueVBob25lIjoiMDkzMS01NDIwOTAifQ==", RAW_F = "eyJ0eXBlIjoiY2Fyb3VzZWwiLCJjb250ZW50cyI6W3sidHlwZSI6ImJ1YmJsZSIsInNpemUiOiJtZWdhIiwiaGVybyI6eyJ0eXBlIjoiaW1hZ2UiLCJ1cmwiOiJodHRwczovL2RyaXZlLmdvb2dsZS5jb20vdGh1bWJuYWlsP2lkPTF4ZFpoM21oNTFCVjVCdjZ2dlFaSHVsVzM4ZFo5S0lacCZzej13MTAwMCIsInNpemUiOiJmdWxsIiwiYXNwZWN0UmF0aW8iOiIxMDgwOjE2ODAiLCJhc3BlY3RNb2RlIjoiY292ZXIifX0seyJ0eXBlIjoiYnViYmxlIiwic2l6ZSI6Im1lZ2EiLCJoZXJvIjp7InR5cGUiOiJpbWFnZSIsInVybCI6Imh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS90aHVtYm5haWw/aWQ9MWpHR08xUmRWeWE4Smw1Vm9YYVdiNk92SmpKREFLS01tJnN6PXcxMDAwIiwic2l6ZSI6ImZ1bGwiLCJhc3BlY3RSYXRpbyI6IjEwODA6MTY4MCIsImFzcGVjdE1vZGUiOiJjb3ZlciJ9fSx7InR5cGUiOiJidWJibGUiLCJzaXplIjoibWVnYSIsImhlcm8iOnsidHlwZSI6ImltYWdlIiwidXJsIjoiaHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL3RodW1ibmFpbD9pZD0xa0NmWUJnSElNS05QdUl5NzFZY2ZQU0tfU2I0UTAyeGcmc3o9dzEwMDAiLCJzaXplIjoiZnVsbCIsImFzcGVjdFJhdGlvIjoiMTA4MDoxNjgwIiwiYXNwZWN0TW9kZSI6ImNvdmVyIn19LHsidHlwZSI6ImJ1YmJsZSIsInNpemUiOiJtZWdhIiwiaGVybyI6eyJ0eXBlIjoiaW1hZ2UiLCJ1cmwiOiJodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTU1NzY4MjI1MC0zM2JkNzA5Y2JlODUiLCJzaXplIjoiZnVsbCIsImFzcGVjdFJhdGlvIjoiMTA4MDoxNjgwIiwiYXNwZWN0TW9kZSI6ImNvdmVyIn19LHsidHlwZSI6ImJ1YmJsZSIsInNpemUiOiJtZWdhIiwiaGVybyI6eyJ0eXBlIjoiaW1hZ2UiLCJ1cmwiOiJodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTU1NzY4MjI1MC0zM2JkNzA5Y2JlODUiLCJzaXplIjoiZnVsbCIsImFzcGVjdFJhdGlvIjoiMTA4MDoxNjgwIiwiYXNwZWN0TW9kZSI6ImNvdmVyIn19LHsidHlwZSI6ImJ1YmJsZSIsInNpemUiOiJtZWdhIiwiaGVybyI6eyJ0eXBlIjoiaW1hZ2UiLCJ1cmwiOiJodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTU1NzY4MjI1MC0zM2JkNzA5Y2JlODUiLCJzaXplIjoiZnVsbCIsImFzcGVjdFJhdGlvIjoiMTA4MDoxNjgwIiwiYXNwZWN0TW9kZSI6ImNvdmVyIn19XX0=";
 
     if (isAutoShare) {
-        const renderShareNotice = (messageText, actionUrl) => {
-            const safeMsg = String(messageText || '').replace(/</g, '<').replace(/>/g, '>');
-            const actionHtml = actionUrl
-                ? '<a href="' + actionUrl + '" style="display:inline-block;margin-top:16px;padding:12px 24px;background:#111827;color:#ffffff;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;">返回名片頁</a>'
-                : '';
-            document.body.innerHTML = '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;color:#1f2937;"><p style="max-width:320px;line-height:1.6;font-size:15px;margin:0;">' + safeMsg + '</p>' + actionHtml + '</div>';
-        };
-
-        const preloadedFlexMsg = decodeBase64Safe(RAW_FLEX_MSG_DATA);
-        const fallbackCardUrl = window.location.href.split('?')[0];
-
-        liff.init({ liffId: LIFF_ID }).then(() => {
-            if (!liff.isLoggedIn()) {
-                liff.login({ redirectUri: window.location.href });
-                return;
-            }
-            if (!liff.isApiAvailable('shareTargetPicker')) {
-                renderShareNotice('請於 LINE 應用程式內開啟，並確認已啟用 Share Target Picker 權限。', fallbackCardUrl);
-                return;
-            }
-            if (preloadedFlexMsg && preloadedFlexMsg.type === 'carousel' && Array.isArray(preloadedFlexMsg.contents) && preloadedFlexMsg.contents.length > 0) {
-                liff.shareTargetPicker([{
-                    type: "flex",
-                    altText: "文筆網路科技有限公司 的專屬電子名片",
-                    contents: preloadedFlexMsg
-                }]).then((res) => {
-                    if (res && liff.isInClient()) {
-                        liff.closeWindow();
-                    } else {
-                        renderShareNotice('已開啟分享流程，若未自動關閉可返回名片頁。', fallbackCardUrl);
-                    }
-                }).catch(() => {
-                    renderShareNotice('已取消或中斷好友選擇，可返回名片頁重新操作。', fallbackCardUrl);
-                });
-            } else {
-                renderShareNotice('尚未建立 LINE 輪播卡片，請先至後台「LINE輪播」新增卡片並儲存。', fallbackCardUrl);
-            }
-        }).catch(() => {
-            renderShareNotice('LINE 連線初始化失敗，請稍後再試。', fallbackCardUrl);
-        });
-
+      let flexMsg = decodeBase64Safe(RAW_F);
+      liff.init({ liffId: LIFF_ID }).then(() => {
+        if (!liff.isLoggedIn()) { liff.login({ redirectUri: window.location.href }); return; }
+        if (flexMsg && flexMsg.type === 'carousel') {
+          liff.shareTargetPicker([{ type: "flex", altText: "文筆網路科技有限公司 的專屬電子名片", contents: flexMsg }]).then(() => liff.closeWindow()).catch(() => liff.closeWindow());
+        } else { liff.closeWindow(); }
+      }).catch(() => liff.closeWindow());
     } else {
-        const { createApp, ref, computed, onMounted } = Vue;
-        
-        createApp({
-          setup() {
-            let pData = decodeBase64Safe(RAW_PROFILE_DATA) || {};
-            let bData = decodeBase64Safe(RAW_BUTTONS_DATA) || [];
-            let sData = decodeBase64Safe(RAW_SLIDES_DATA) || [];
+      const { createApp, ref, computed } = Vue;
+      createApp({
+        setup() {
+          const profile = ref(decodeBase64Safe(RAW_P) || {});
+          const buttons = ref(decodeBase64Safe(RAW_B) || []);
+          const cfg = ref(decodeBase64Safe(RAW_C) || {});
+          const tagList = computed(() => String(cfg.value.serviceTags || '').split(/[,，\n]+/).map(t => t.trim()).filter(Boolean));
+          const serviceRows = computed(() => String(cfg.value.servicesList || '').split('\n').map(line => {
+            const parts = line.split(/[|｜]/);
+            return parts[0] && parts[0].trim() ? { name: parts[0].trim(), price: (parts[1] || '').trim(), url: (parts[2] || '').trim() } : null;
+          }).filter(Boolean));
+          const buildServiceUrl = (u) => {
+            const v = String(u || '').trim();
+            if (!v) return '#';
+            return (v.startsWith('http://') || v.startsWith('https://') || v.startsWith('tel:') || v.startsWith('mailto:')) ? v : 'https://' + v;
+          };
+          const getFontFamily = (f) => ({ "預設字體": "sans-serif", "黑體": "\"Noto Sans TC\", sans-serif", "明體": "\"Noto Serif TC\", serif", "圓體": "\"Zen Maru Gothic\", sans-serif" }[f] || "sans-serif");
+          const buildLineAddUrl = (val) => {
+            const v = String(val || "").trim();
+            if (!v) return "#";
+            if (v.startsWith("http")) return v;
+            if (v.startsWith("@")) return "https://line.me/R/ti/p/" + encodeURIComponent(v);
+            return "https://line.me/ti/p/~" + encodeURIComponent(v);
+          };
+          const buildFinalLink = (type, value) => {
+            if (!value) return "#";
+            if (type === "tel") return value.startsWith("tel:") ? value : "tel:" + value;
+            if (type === "email") return value.startsWith("mailto:") ? value : "mailto:" + value;
+            if (type === "line" || type === "line_personal") return buildLineAddUrl(value);
+            if (!value.startsWith("http") && !value.startsWith("mailto:") && !value.startsWith("tel:")) return "https://" + value;
+            return value;
+          };
+          const trackClickAsync = (btn, index) => {
+            const targetUrl = btn['跳轉連結'] || btn.url;
+            const memberId = profile.value['會員ID'];
+            if (!memberId || !targetUrl) return;
+            fetch(GAS_API_URL + "?action=trackClick&memberId=" + memberId + "&type=button&itemId=" + (btn['按鈕ID'] || btn.id || '') + "&btnIdx=" + (index + 1) + "&btnText=" + encodeURIComponent(btn['按鈕文字'] || btn.title || '') + "&url=" + encodeURIComponent(targetUrl), { mode: "no-cors" }).catch(()=>{});
+          };
+          const downloadVCard = () => {
+            const vcard = ["BEGIN:VCARD", "VERSION:3.0", "FN:" + (profile.value['顯示名稱'] || ''), cfg.value.companyName ? "ORG:" + cfg.value.companyName : "", cfg.value.subtitle ? "TITLE:" + cfg.value.subtitle : "", cfg.value.contactPhone ? "TEL;TYPE=CELL:" + cfg.value.contactPhone : "", cfg.value.contactEmail ? "EMAIL:" + cfg.value.contactEmail : "", "END:VCARD"].filter(Boolean).join("\n");
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
+            const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (profile.value['顯示名稱'] || 'card') + ".vcf"; a.click();
+          };
+          const shareCopied = ref(false);
+          const shareCardNative = () => {
+            const name = profile.value['顯示名稱'] || "我";
+            const customPath = profile.value['個人頁個性化網址'] || profile.value['會員ID'];
+            const cardUrl = customPath ? ("https://rubybranddesign-cloud.github.io/e-line-card-share/" + customPath + "/") : window.location.href;
+            const introText = "哈囉！這是「" + name + "」的電子名片，請點擊連結查看：";
+            const fullText = introText + "\n" + cardUrl;
 
-            const profile = ref(pData);
-            const safeBgColor = ref("#22c55e");
-            
-            const hasSocialLinks = computed(() => {
-               const p = profile.value;
-               return p['FB連結'] || p.fbUrl || p['IG連結'] || p.igUrl || p['TikTok連結'] || p.tiktokUrl || p['Threads連結'] || p.threadsUrl || p['WhatsApp連結'] || p.whatsappUrl || p['LinkedIn連結'] || p.linkedinUrl || p['Podcast連結'] || p.podcastUrl || p['YouTube頻道連結（給社群 Icon 專用，以免跟原本的影音嵌入衝突）'] || p.ytChannelUrl;
-            });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(fullText).catch(() => {});
+            }
 
-            const buttons = ref(bData.map(b => {
-                let parsedImages = [];
-                if (b['圖片詳細設定']) { try { parsedImages = JSON.parse(b['圖片詳細設定']); } catch(e) {} }
-                if (parsedImages.length === 0 && b['圖片清單']) {
-                    parsedImages = b['圖片清單'].split(',').map(url => ({ url: url.trim(), linkType: 'url', linkValue: '' })).filter(img => img.url !== '');
-                }
-                return { ...b, currentImgIdx: 0, images: parsedImages };
-            }));
-
-            const slides = ref(sData.map(s => {
-              const slideBtns = (s.buttons || []).map(b => ({ title: b.text || b.title || '', linkValue: b.url || b.linkValue || '', type: b.type || 'url', color: b.color || '#6C0B22' }));
-              return { id: s.id || s['輪播ID'], imageUrl: s.imageUrl || s['主圖片URL'], bgColor: s.bgColor || '#ffffff', buttonTextColor: s.buttonTextColor || '#ffffff', buttonFont: s.buttonFont || '預設字體', buttons: slideBtns };
-            }));
-            
-            const touchStartX = ref(0);
-            const handleTouchStart = (e) => { touchStartX.value = e.changedTouches[0].screenX; };
-            
-            const nextImg = (btn) => {
-                if (btn.images && btn.images.length > 1) {
-                    btn.currentImgIdx = ((btn.currentImgIdx || 0) + 1) % btn.images.length;
-                }
-            };
-            const prevImg = (btn) => {
-                if (btn.images && btn.images.length > 1) {
-                    btn.currentImgIdx = ((btn.currentImgIdx || 0) - 1 + btn.images.length) % btn.images.length;
-                }
-            };
-
-            const handleTouchEnd = (e, btn) => {
-                if (!btn.images || btn.images.length <= 1) return;
-                const diff = touchStartX.value - e.changedTouches[0].screenX;
-                if (diff > 40) { nextImg(btn); } 
-                else if (diff < -40) { prevImg(btn); }
-            };
-
-            const getVideoData = (url) => {
-                if (!url) return null;
-                const ytMatch = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
-                if (ytMatch && ytMatch[2].length === 11) return { type: "youtube", embedUrl: "https://www.youtube.com/embed/" + ytMatch[2] };
-                const vimeoMatch = url.match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)([0-9]+)/);
-                if (vimeoMatch && vimeoMatch[1]) return { type: "vimeo", embedUrl: "https://player.vimeo.com/video/" + vimeoMatch[1] + "?title=0&byline=0&portrait=0" };
-                const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
-                if (driveMatch && driveMatch[1]) return { type: "html5", embedUrl: "https://drive.google.com/uc?export=download&id=" + driveMatch[1] };
-                if (url.match(/\.(mp4|webm|ogg)$/i)) return { type: "html5", embedUrl: url };
-                return null;
-            };
-
-            const getFontFamily = (fontName) => {
-                const map = { "預設字體": "sans-serif", "黑體": "\"Noto Sans TC\", sans-serif", "明體": "\"Noto Serif TC\", serif", "圓體": "\"Zen Maru Gothic\", sans-serif" };
-                return map[fontName] || "sans-serif";
-            };
-
-            const buildShareLiffUrl = (value) => {
-                const rawVal = String(value || "").trim();
-                const memberId = String(profile.value['會員ID'] || "").trim();
-                const customPath = String(profile.value['個人頁個性化網址'] || memberId || "").trim();
-                if (rawVal.includes("liff.line.me")) {
-                    return rawVal;
-                }
-                const targetId = memberId || customPath;
-                if (targetId) {
-                    return "https://liff.line.me/" + LIFF_ID + "?id=" + encodeURIComponent(targetId) + "&autoShare=true";
-                }
-                let shareText = "";
-                if (rawVal.includes("text=")) {
-                    try {
-                        shareText = decodeURIComponent(rawVal.split("text=")[1]);
-                    } catch (e) {
-                        shareText = rawVal.split("text=")[1];
-                    }
-                } else {
-                    const displayName = profile.value['顯示名稱'] || "我";
-                    const cardUrl = customPath ? ("https://rubybranddesign-cloud.github.io/e-line-card-share/" + customPath + "/") : window.location.href;
-                    shareText = "哈囉！這是「" + displayName + "」的電子名片，請點擊連結查看：\n" + cardUrl;
-                }
-                return "https://social-plugins.line.me/lineit/share?text=" + encodeURIComponent(shareText);
-            };
-
-            const buildFinalLink = (type, value) => {
-                const strVal = String(value || "").trim();
-                if (type === "share" || strVal.includes("social-plugins.line.me") || strVal.includes("line.me/R/msg") || strVal.includes("liff.line.me")) {
-                    return buildShareLiffUrl(strVal);
-                }
-                if (!strVal) return "#";
-                if (type === "tel") return strVal.startsWith("tel:") ? strVal : "tel:" + strVal;
-                if (type === "email") return strVal.startsWith("mailto:") ? strVal : "mailto:" + strVal;
-                if (type === "line" || type === "line_personal") {
-                    if (strVal.startsWith("http")) return strVal;
-                    return "https://line.me/ti/p/~" + strVal.replace("@", "%40");
-                }
-                if (!strVal.startsWith("http") && !strVal.startsWith("mailto:") && !strVal.startsWith("tel:")) return "https://" + strVal;
-                return strVal;
-            };
-
-            const trackClickAsync = (btn, index, specificType) => {
-                let targetUrl = btn['跳轉連結'] || btn.url || btn.linkValue;
-                if (btn['按鈕類型'] === 'image' || btn.btnType === 'image') {
-                    if (btn.images && btn.images[btn.currentImgIdx || 0]) targetUrl = btn.images[btn.currentImgIdx || 0].linkValue || targetUrl;
-                }
-                const itemId = btn['按鈕ID'] || btn.id || "未知ID";
-                const btnText = btn['按鈕文字'] || btn.title || "未知按鈕";
-                const memberId = profile.value['會員ID'];
-                if (!memberId || !targetUrl) return;
-                const reqType = specificType || "button";
-                const trackUrl = GAS_API_URL + "?action=trackClick&memberId=" + memberId + "&type=" + reqType + "&itemId=" + itemId + "&btnIdx=" + (index + 1) + "&btnText=" + encodeURIComponent(btnText) + "&url=" + encodeURIComponent(targetUrl);
-                fetch(trackUrl, { mode: "no-cors" }).catch(e => console.log(e));
-            };
-
-            onMounted(() => { liff.init({ liffId: LIFF_ID }).catch(()=>{}); });
-
-            return { profile, buttons, slides, safeBgColor, hasSocialLinks, trackClickAsync, getVideoData, buildFinalLink, getFontFamily, handleTouchStart, handleTouchEnd, nextImg, prevImg, isAutoShare };
-          }
-        }).mount("#app");
+            if (navigator.share) {
+              navigator.share({
+                title: name + " - 專屬電子名片",
+                text: introText,
+                url: cardUrl
+              }).catch(() => {});
+            } else {
+              try {
+                const ta = document.createElement('textarea');
+                ta.value = fullText;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+              } catch (e) {}
+              shareCopied.value = true;
+              setTimeout(() => { shareCopied.value = false; }, 2000);
+            }
+          };
+          return { profile, buttons, cfg, tagList, serviceRows, buildServiceUrl, getFontFamily, buildLineAddUrl, buildFinalLink, trackClickAsync, downloadVCard, shareCopied, shareCardNative };
+        }
+      }).mount("#app");
     }
   </script>
 </body>
